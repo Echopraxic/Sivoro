@@ -3,14 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>Sivoro Pitch Deck</title>
 <meta name="description" content="Sivoro Microfluidics seed round deck: a self-assembling microfluidic platform built from engineered Neurospora crassa with light-addressed septal pore valves.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // Theme: ?theme= wins (used to render each PDF), then the stored choice, then the OS setting.
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var t = (q === 'light' || q === 'dark') ? q : null;
+    if (!t) { try { t = localStorage.getItem('sivoro-deck-theme'); } catch (e) {} }
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <link rel="stylesheet" href="deck.css">
 </head>
 <body>
+
+<button type="button" class="deck-toggle" id="deck-toggle" aria-pressed="false">
+  <span id="deck-toggle-label">Light mode</span>
+</button>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('deck-toggle'), lab = document.getElementById('deck-toggle-label');
+    function paint() {
+      var light = root.getAttribute('data-theme') === 'light';
+      btn.setAttribute('aria-pressed', String(light));
+      lab.textContent = light ? 'Dark mode' : 'Light mode';
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('sivoro-deck-theme', next); } catch (e) {}
+      paint();
+    });
+    paint();
+  })();
+</script>
 
 <!-- ══════════════ 1 · TITLE ══════════════ -->
 <section class="slide" style="justify-content:center;">
@@ -627,11 +661,12 @@
           fix already designed if it fails.
         </p>
       </div>
+      <p class="micro" style="margin-top:14px;">No month numbers are given: a gated plan should not promise dates it cannot control.</p>
     </div>
 
     <div class="col">
-      <div class="card" style="padding:26px 28px;">
-        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:16px;">Validation Sequence</p>
+      <div class="card" style="padding:20px 28px 18px;">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:10px;">Validation Sequence</p>
 
         <div class="gate-row">
           <span class="gate-mark gate-done">✓</span>
@@ -655,9 +690,6 @@
         <div class="gate-row gate-pending"><span class="gate-mark"></span><div><p class="gate-title">Prototype chip colonization</p><p class="gate-note mono">Fluorescent flow through network</p></div></div>
         <div class="gate-row gate-pending"><span class="gate-mark"></span><div><p class="gate-title">First academic beta site</p><p class="gate-note mono">LOI from 3 labs</p></div></div>
 
-        <p class="micro" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-          No month numbers are given: a gated plan should not promise dates it cannot control.
-        </p>
       </div>
     </div>
   </div>
@@ -738,7 +770,7 @@
       </div>
     </div>
 
-    <div class="col" style="display:flex; flex-direction:column; gap:16px;">
+    <div class="col" style="display:flex; flex-direction:column; gap:12px;">
       <div class="note-cyan">
         <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:8px;">How the bench works</p>
         <p class="small">

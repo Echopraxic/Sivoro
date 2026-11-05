@@ -82,8 +82,8 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
-    background: #0B0F19;
-    border-top: 1px solid #1F2937;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
     padding: 4rem 0 2rem;
   }
 
@@ -92,7 +92,7 @@ const year = new Date().getFullYear();
     grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
     gap: 3rem;
     padding-bottom: 3rem;
-    border-bottom: 1px solid #1F2937;
+    border-bottom: 1px solid var(--border);
   }
 
   .footer-logo {
@@ -108,12 +108,12 @@ const year = new Date().getFullYear();
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: #F8F9FA;
+    color: var(--text);
   }
 
   .footer-tagline {
     font-size: 0.875rem;
-    color: #8B95A5;
+    color: var(--muted);
     line-height: 1.6;
     max-width: 280px;
     margin: 0 0 1.25rem;
@@ -130,20 +130,20 @@ const year = new Date().getFullYear();
     justify-content: center;
     width: 36px;
     height: 36px;
-    background: #111827;
-    border: 1px solid #1F2937;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    color: #8B95A5;
+    color: var(--muted);
     transition: color 200ms, border-color 200ms;
   }
-  .social-link:hover { color: #00D4AA; border-color: #00D4AA; }
+  .social-link:hover { color: var(--cyan-text); border-color: var(--cyan-ring); }
 
   .footer-col .footer-col-title {
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #F8F9FA;
+    color: var(--text);
     margin: 0 0 1rem;
   }
 
@@ -158,15 +158,15 @@ const year = new Date().getFullYear();
 
   .footer-col a {
     font-size: 0.875rem;
-    color: #8B95A5;
+    color: var(--muted);
     text-decoration: none;
     transition: color 200ms;
   }
-  .footer-col a:hover { color: #F8F9FA; }
+  .footer-col a:hover { color: var(--text); }
 
   .footer-email {
     font-size: 0.875rem;
-    color: #00D4AA;
+    color: var(--cyan-text);
     text-decoration: none;
   }
   .footer-email:hover { text-decoration: underline; }
@@ -182,7 +182,7 @@ const year = new Date().getFullYear();
 
   .footer-copy {
     font-size: 0.8125rem;
-    color: #8B95A5;
+    color: var(--muted);
     margin: 0;
   }
 

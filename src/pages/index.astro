@@ -547,7 +547,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   .cta-terms > div { display: flex; flex-direction: column-reverse; }
   .cta-terms dt {
-    font-size: 0.7rem; color: #8B95A5; margin: 0.25rem 0 0;
+    font-size: 0.7rem; color: var(--muted); margin: 0.25rem 0 0;
     text-transform: uppercase; letter-spacing: 0.08em;
   }
   .cta-terms dd {
@@ -573,17 +573,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     border-radius: 50%;
     font-size: 0.8125rem;
     font-weight: 700;
-    border: 1px solid #374151;
+    border: 1px solid var(--border-strong);
     background: rgba(75, 85, 99, 0.18);
-    color: #8B95A5;
+    color: var(--muted);
   }
-  .gt-label { font-size: 0.9375rem; color: #F8F9FA; margin: 0.3rem 0 0; line-height: 1.45; }
-  .gt-note { font-size: 0.75rem; color: #8B95A5; margin: 0.25rem 0 0; line-height: 1.5; }
+  .gt-label { font-size: 0.9375rem; color: var(--text); margin: 0.3rem 0 0; line-height: 1.45; }
+  .gt-note { font-size: 0.75rem; color: var(--muted); margin: 0.25rem 0 0; line-height: 1.5; }
 
   .gt-done .gt-mark {
     background: rgba(0, 212, 170, 0.14);
     border-color: rgba(0, 212, 170, 0.35);
-    color: #00D4AA;
+    color: var(--cyan-text);
   }
 
   /* Gates render as diamonds */
@@ -591,13 +591,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     border-radius: 4px;
     transform: rotate(45deg);
     background: rgba(0, 212, 170, 0.14);
-    border: 1.5px solid #00D4AA;
-    color: #00D4AA;
+    border: 1.5px solid var(--cyan-ring);
+    color: var(--cyan-text);
   }
   .gt-diamond > span { transform: rotate(-45deg); font-size: 0.6875rem; }
   .gt-gate .gt-label { font-weight: 600; }
 
-  .gt-pending .gt-label { color: #A3ACBA; }
+  .gt-pending .gt-label { color: var(--text-soft); }
   .gt-pending .gt-mark { background: transparent; border-style: dashed; }
 
   .gt-divider {
@@ -611,13 +611,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     content: "";
     flex: 1;
     height: 1px;
-    background: #1F2937;
+    background: var(--border);
   }
   .gt-divider > span {
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #8B95A5;
+    color: var(--muted);
     white-space: nowrap;
   }
 
@@ -639,6 +639,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </style>
 
 <script>
+const pal = () => (window as any).sivoroPalette();
 // ─── Hyphal Network Canvas ───────────────────────────────────────
 (function () {
   const canvas = document.getElementById('hyphal-canvas') as HTMLCanvasElement;
@@ -669,14 +670,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   function resize() {
     W = canvas.width = canvas.offsetWidth;
     H = canvas.height = canvas.offsetHeight;
-    ctx.fillStyle = '#0B0F19';
+    ctx.fillStyle = pal().bg;
     ctx.fillRect(0, 0, W, H);
   }
 
   for (let i = 0; i < 14; i++) tips.push(spawnTip());
 
   function frame() {
-    ctx.fillStyle = 'rgba(11,15,25,0.018)';
+    ctx.fillStyle = pal().light ? 'rgba(255,255,255,0.018)' : 'rgba(11,15,25,0.018)';
     ctx.fillRect(0, 0, W, H);
 
     const toAdd: Tip[] = [];
@@ -700,13 +701,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       ctx.beginPath();
       ctx.moveTo(px, py);
       ctx.lineTo(t.x, t.y);
-      ctx.strokeStyle = `rgba(0,212,170,${t.alpha})`;
+      ctx.strokeStyle = `rgba(${pal().cyanRgb},${t.alpha})`;
       ctx.lineWidth = t.width;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(t.x, t.y, t.width + 0.6, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0,212,170,${t.alpha * 0.75})`;
+      ctx.fillStyle = `rgba(${pal().cyanRgb},${t.alpha * 0.75})`;
       ctx.fill();
 
       if (Math.random() < 0.0045 && tips.length + toAdd.length < MAX) {
@@ -731,6 +732,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('themechange', () => { resize(); if (reduceMotion) { for (let i = 0; i < 240; i++) frame(); } });
   resize();
   if (reduceMotion) {
     // Static, pre-grown network instead of a continuous animation.
@@ -800,13 +802,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     ctx.scale(dpr, dpr);
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#111827';
+    ctx.fillStyle = pal().surface;
     ctx.fillRect(0, 0, W, H);
 
     const pad = 36, mW = W - pad * 2, mH = H - pad * 2;
 
     // Grid lines
-    ctx.strokeStyle = '#1F2937';
+    ctx.strokeStyle = pal().border;
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -816,14 +818,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     ctx.setLineDash([]);
 
     // Axis labels
-    ctx.fillStyle = '#4B5563';
+    ctx.fillStyle = pal().label;
     ctx.font = `9px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText('← Passive control', pad + mW * 0.22, H - 6);
     ctx.fillText('Active control →', pad + mW * 0.78, H - 6);
 
     // Quadrant labels (subtle)
-    ctx.fillStyle = 'rgba(139,149,165,0.25)';
+    ctx.fillStyle = pal().faint;
     ctx.font = '8px Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('COMPLEX + PASSIVE', pad + 4, pad + 12);
@@ -842,24 +844,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       if (c.s) {
         // Sivoro glow
         const g = ctx.createRadialGradient(px, py, 2, px, py, 22);
-        g.addColorStop(0, 'rgba(0,212,170,0.45)');
-        g.addColorStop(1, 'rgba(0,212,170,0)');
+        g.addColorStop(0, `rgba(${pal().cyanRgb},0.45)`);
+        g.addColorStop(1, `rgba(${pal().cyanRgb},0)`);
         ctx.beginPath(); ctx.arc(px, py, 22, 0, Math.PI * 2);
         ctx.fillStyle = g; ctx.fill();
         ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2);
-        ctx.fillStyle = '#00D4AA'; ctx.fill();
-        ctx.fillStyle = '#00D4AA';
+        ctx.fillStyle = pal().cyan; ctx.fill();
+        ctx.fillStyle = pal().cyanText;
         ctx.font = 'bold 10px "Space Grotesk", Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('SIVORO', px, py - 14);
         ctx.font = '8px Inter, sans-serif';
-        ctx.fillStyle = '#8B95A5';
+        ctx.fillStyle = pal().muted;
         ctx.fillText('Living · Zero cleanroom', px, py + 22);
       } else {
         ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#374151'; ctx.fill();
-        ctx.strokeStyle = '#4B5563'; ctx.lineWidth = 1; ctx.stroke();
-        ctx.fillStyle = '#8B95A5';
+        ctx.fillStyle = pal().border2; ctx.fill();
+        ctx.strokeStyle = pal().dim; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = pal().muted;
         ctx.font = '9px Inter, sans-serif';
         ctx.textAlign = 'center';
         const lines = c.name.split('\n');
@@ -871,8 +873,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     if (tooltip.v) {
       const tx = Math.min(tooltip.x + 8, W - 150);
       const ty = Math.max(tooltip.y - 45, 8);
-      ctx.fillStyle = '#1F2937';
-      ctx.strokeStyle = '#374151';
+      ctx.fillStyle = pal().light ? '#FFFFFF' : '#1F2937';
+      ctx.strokeStyle = pal().border2;
       ctx.lineWidth = 1;
       ctx.beginPath();
       if (ctx.roundRect) {
@@ -881,11 +883,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         ctx.rect(tx, ty, 145, 40);
       }
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#F8F9FA';
+      ctx.fillStyle = pal().text;
       ctx.font = 'bold 10px Inter, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(tooltip.name, tx + 8, ty + 14);
-      ctx.fillStyle = '#8B95A5';
+      ctx.fillStyle = pal().muted;
       ctx.font = '9px Inter, sans-serif';
       ctx.fillText(tooltip.desc, tx + 8, ty + 28);
     }
@@ -923,6 +925,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     new ResizeObserver(safeDraw).observe(canvas);
   }
   window.addEventListener('resize', safeDraw);
+  window.addEventListener('themechange', safeDraw);
   if (document.fonts?.ready) document.fonts.ready.then(safeDraw);
   requestAnimationFrame(safeDraw);
 })();

@@ -17,14 +17,91 @@
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
+/* ─── Theme tokens ───────────────────────────────────────────
+   Dark is the default and is pixel-identical to the original look.
+   Light is selected by <html data-theme="light">, set before first paint
+   by the inline script in BaseLayout (stored choice, else the OS setting).
+
+   Light contrast budget (WCAG 2.1 AA), measured against the pages' real backgrounds:
+     --muted       #475569 on #FFFFFF 7.6:1 · on #F1F5F9 6.9:1 · on #E6EDF6 6.4:1
+     --cyan-text   #047857 on #FFFFFF 5.5:1 · on #E6EDF6 4.7:1
+     --amber-text  #A3480A on #FFFFFF 6.0:1 · on #E6EDF6 5.2:1
+     --blue-text   #1D4ED8 on #FFFFFF 6.7:1 · on #E6EDF6 5.8:1
+   Bright cyan/amber are kept for large fills and bars; diagram marks use the
+   *-mark tokens so they clear the 3:1 non-text contrast requirement.        */
+:root {
+  color-scheme: dark;
+
+  --bg: #0B0F19;
+  --surface: #111827;
+  --surface-2: #1A2130;
+  --band-surface: #111827;      /* .bg-surface sections */
+  --band-bg: #F8F9FA;           /* .bg-light sections (a white band in dark mode) */
+  --border: #1F2937;
+  --border-strong: #374151;
+
+  --text: #F8F9FA;
+  --text-soft: #C5CBD6;
+  --muted: #8B95A5;
+
+  --cyan-text: #00D4AA;
+  --cyan-ring: #00D4AA;
+  --cyan-mark: #00D4AA;
+  --amber-text: #F5A623;
+  --amber-mark: #F5A623;
+  --blue-text: #2B7FFF;
+  --blue-text-hi: #5B9FFF;
+  --purple-text: #A78BFA;
+
+  --nav-bg: rgba(11, 15, 25, 0.85);
+  --card-shadow: none;
+  --hypha-wall: #2E4057;
+  --cyto-top: #141F31;
+  --cyto-bottom: #0E1826;
+  --dot-dim: #4B5563;
+  --on-accent: #0B0F19;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F7;
+  --band-surface: #F1F5F9;
+  --band-bg: #E6EDF6;           /* tinted panel keeps the dark/light rhythm */
+  --border: #D3DBE6;
+  --border-strong: #B3BECD;
+
+  --text: #0B0F19;
+  --text-soft: #334155;
+  --muted: #475569;
+
+  --cyan-text: #047857;
+  --cyan-ring: #047857;
+  --cyan-mark: #00A37C;
+  --amber-text: #A3480A;
+  --amber-mark: #D97706;
+  --blue-text: #1D4ED8;
+  --blue-text-hi: #1D4ED8;
+  --purple-text: #6D28D9;
+
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --card-shadow: 0 1px 2px rgba(11, 15, 25, 0.06), 0 4px 14px rgba(11, 15, 25, 0.05);
+  --hypha-wall: #94A3B8;
+  --cyto-top: #E9F0F9;
+  --cyto-bottom: #DCE6F2;
+  --dot-dim: #94A3B8;
+}
+
 /* ─── Base ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background-color: #0B0F19;
-  color: #F8F9FA;
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   margin: 0;
@@ -81,11 +158,11 @@ section {
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   background: transparent;
-  color: #00D4AA;
+  color: var(--cyan-text);
   font-weight: 600;
   font-size: 0.9375rem;
   border-radius: 8px;
-  border: 1px solid #00D4AA;
+  border: 1px solid var(--cyan-ring);
   cursor: pointer;
   text-decoration: none;
   transition: background 250ms ease, transform 250ms ease;
@@ -112,19 +189,19 @@ section {
 
 /* ─── Cards ────────────────────────────────────────────── */
 .card {
-  background: #111827;
-  border: 1px solid #1F2937;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.5rem;
   transition: border-color 300ms, box-shadow 300ms;
 }
 .card:hover {
-  border-color: #00D4AA;
+  border-color: var(--cyan-ring);
   box-shadow: 0 0 24px rgba(0,212,170,0.15);
 }
 
 .card-amber {
-  background: #111827;
+  background: var(--surface);
   border: 1px solid #F5A623;
   border-radius: 12px;
   padding: 1.5rem;
@@ -137,7 +214,7 @@ section {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #00D4AA;
+  color: var(--cyan-text);
   margin-bottom: 0.75rem;
 }
 
@@ -147,7 +224,7 @@ section {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #F5A623;
+  color: var(--amber-text);
   margin-bottom: 0.75rem;
 }
 
@@ -156,7 +233,7 @@ section {
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 700;
   line-height: 1.1;
-  color: #F8F9FA;
+  color: var(--text);
   margin: 0 0 1rem;
 }
 
@@ -165,25 +242,25 @@ section {
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 700;
   line-height: 1.15;
-  color: #F8F9FA;
+  color: var(--text);
   margin: 0 0 0.75rem;
 }
 
 .subhead {
   font-size: clamp(1rem, 1.5vw, 1.2rem);
-  color: #8B95A5;
+  color: var(--muted);
   line-height: 1.6;
   margin: 0;
 }
 
-.text-cyan { color: #00D4AA; }
-.text-amber { color: #F5A623; }
-.text-slate { color: #8B95A5; }
-.text-white { color: #F8F9FA; }
-.text-blue { color: #2B7FFF; }
+.text-cyan { color: var(--cyan-text); }
+.text-amber { color: var(--amber-text); }
+.text-slate { color: var(--muted); }
+.text-white { color: var(--text); }
+.text-blue { color: var(--blue-text); }
 
 /* ─── Dividers / Borders ──────────────────────────────── */
-.divider { border: none; border-top: 1px solid #1F2937; margin: 0; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
 
 /* ─── Tables ────────────────────────────────────────────── */
 .data-table {
@@ -191,28 +268,28 @@ section {
   border-collapse: collapse;
 }
 .data-table th {
-  background: #111827;
-  color: #8B95A5;
+  background: var(--surface);
+  color: var(--muted);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.75rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #1F2937;
+  border-bottom: 1px solid var(--border);
 }
 .data-table td {
   padding: 0.875rem 1rem;
-  border-bottom: 1px solid #1F2937;
+  border-bottom: 1px solid var(--border);
   font-size: 0.9375rem;
-  color: #8B95A5;
+  color: var(--muted);
 }
 .data-table tr:hover td { background: rgba(0,212,170,0.04); }
-.data-table .highlight { color: #00D4AA; font-weight: 500; }
+.data-table .highlight { color: var(--cyan-text); font-weight: 500; }
 
 /* ─── Progress bar ─────────────────────────────────────── */
 .progress-track {
-  background: #1F2937;
+  background: var(--border);
   border-radius: 999px;
   height: 8px;
   overflow: hidden;
@@ -229,7 +306,7 @@ section {
 .tab-list {
   display: flex;
   gap: 0;
-  border-bottom: 1px solid #1F2937;
+  border-bottom: 1px solid var(--border);
   margin-bottom: 2rem;
   overflow-x: auto;
   -ms-overflow-style: none;
@@ -242,7 +319,7 @@ section {
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
-  color: #8B95A5;
+  color: var(--muted);
   font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
@@ -250,15 +327,15 @@ section {
   white-space: nowrap;
   margin-bottom: -1px;
 }
-.tab-btn:hover { color: #F8F9FA; }
-.tab-btn.active { color: #00D4AA; border-bottom-color: #00D4AA; }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--cyan-text); border-bottom-color: #00D4AA; }
 
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
 /* ─── Accordion ─────────────────────────────────────────── */
 .accordion-item {
-  border-bottom: 1px solid #1F2937;
+  border-bottom: 1px solid var(--border);
 }
 .accordion-header {
   width: 100%;
@@ -269,7 +346,7 @@ section {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  color: #F8F9FA;
+  color: var(--text);
   font-size: 1rem;
   font-weight: 500;
   text-align: left;
@@ -280,13 +357,13 @@ section {
   height: 20px;
   flex-shrink: 0;
   transition: transform 300ms ease;
-  color: #8B95A5;
+  color: var(--muted);
 }
 .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
 .accordion-body {
   display: none;
   padding-bottom: 1.25rem;
-  color: #8B95A5;
+  color: var(--muted);
   line-height: 1.7;
   font-size: 0.9375rem;
 }
@@ -304,24 +381,24 @@ section {
 }
 .badge-cyan {
   background: rgba(0,212,170,0.12);
-  color: #00D4AA;
+  color: var(--cyan-text);
   border: 1px solid rgba(0,212,170,0.3);
 }
 .badge-amber {
   background: rgba(245,166,35,0.12);
-  color: #F5A623;
+  color: var(--amber-text);
   border: 1px solid rgba(245,166,35,0.3);
 }
 .badge-high {
   background: rgba(0,212,170,0.12);
-  color: #00D4AA;
+  color: var(--cyan-text);
   border: 1px solid rgba(0,212,170,0.3);
   padding: 0.2rem 0.6rem;
   font-size: 0.7rem;
 }
 .badge-med {
   background: rgba(245,166,35,0.12);
-  color: #F5A623;
+  color: var(--amber-text);
   border: 1px solid rgba(245,166,35,0.3);
   padding: 0.2rem 0.6rem;
   font-size: 0.7rem;
@@ -336,13 +413,13 @@ section {
   border: 1px solid rgba(0,212,170,0.2);
   border-radius: 8px;
   font-size: 0.8125rem;
-  color: #00D4AA;
+  color: var(--cyan-text);
   font-weight: 500;
 }
 
 /* ─── Section backgrounds ───────────────────────────────── */
-.bg-dark { background-color: #0B0F19; }
-.bg-surface { background-color: #111827; }
+.bg-dark { background-color: var(--bg); }
+.bg-surface { background-color: var(--band-surface); }
 .bg-light { background-color: #F8F9FA; }
 
 /* ─── Scroll reveal ─────────────────────────────────────── */
@@ -383,7 +460,7 @@ section {
 .pulse-glow { animation: pulse-border 3s ease-in-out infinite; }
 
 /* ─── Quadrant map ─────────────────────────────────────── */
-.quadrant-map { position: relative; aspect-ratio: 1.4; background: #111827; border-radius: 12px; border: 1px solid #1F2937; overflow: hidden; }
+.quadrant-map { position: relative; aspect-ratio: 1.4; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
 
 /* ─── Responsive helpers ────────────────────────────────── */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
@@ -420,9 +497,9 @@ section {
 
 /* ─── Chip explorer ─────────────────────────────────────── */
 .chip-explorer {
-  background: #0B0F19;
+  background: var(--bg);
   border-radius: 12px;
-  border: 1px solid #1F2937;
+  border: 1px solid var(--border);
   overflow: hidden;
   cursor: grab;
   position: relative;
@@ -432,9 +509,9 @@ section {
 
 /* ─── Valve animation ───────────────────────────────────── */
 .valve-demo {
-  background: #111827;
+  background: var(--surface);
   border-radius: 12px;
-  border: 1px solid #1F2937;
+  border: 1px solid var(--border);
   padding: 2rem;
 }
 
@@ -467,12 +544,12 @@ section {
 main:focus { outline: none; }
 
 :focus-visible {
-  outline: 2px solid #00D4AA;
+  outline: 2px solid var(--cyan-ring);
   outline-offset: 3px;
   border-radius: 4px;
 }
-/* Light sections: the cyan ring needs a darker colour to stay visible */
-.bg-light :focus-visible { outline-color: #0B0F19; }
+/* Dark theme only: the white bands need a dark ring. Light theme uses the token. */
+html:not([data-theme="light"]) .bg-light :focus-visible { outline-color: #0B0F19; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -498,4 +575,131 @@ main:focus { outline: none; }
   [style*="position:sticky"] { position: static !important; }
   .container, section { max-width: 100%; }
   img, svg, canvas { max-width: 100%; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT THEME — overrides for values that cannot take a CSS variable:
+   inline style="" attributes and SVG presentation attributes.
+   Attribute selectors + !important are the only way to beat both.
+   Dark mode never matches any rule below.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Cards get depth instead of glow on white ── */
+html[data-theme="light"] .card,
+html[data-theme="light"] .card-amber { box-shadow: var(--card-shadow); }
+html[data-theme="light"] .card:hover { box-shadow: 0 0 0 1px var(--cyan-ring), 0 6px 20px rgba(4, 120, 87, 0.12); }
+
+html[data-theme="light"] .btn-secondary:hover { background: rgba(4, 120, 87, 0.08); }
+html[data-theme="light"] .data-table tr:hover td { background: rgba(4, 120, 87, 0.05); }
+
+/* ── Inline text colours ── */
+html[data-theme="light"] [style*="color:#8B95A5" i],
+html[data-theme="light"] [style*="color: #8B95A5" i],
+html[data-theme="light"] [style*="color:#6B7280" i],
+html[data-theme="light"] [style*="color:#4B5563" i] { color: var(--muted) !important; }
+
+html[data-theme="light"] [style*="color:#F8F9FA" i],
+html[data-theme="light"] [style*="color: #F8F9FA" i] { color: var(--text) !important; }
+
+html[data-theme="light"] [style*="color:#00D4AA" i],
+html[data-theme="light"] [style*="color: #00D4AA" i],
+html[data-theme="light"] [style*="color:#00B894" i],
+html[data-theme="light"] [style*="color:#059669" i] { color: var(--cyan-text) !important; }
+
+html[data-theme="light"] [style*="color:#F5A623" i],
+html[data-theme="light"] [style*="color: #F5A623" i],
+html[data-theme="light"] [style*="color:#F7B84B" i] { color: var(--amber-text) !important; }
+
+html[data-theme="light"] [style*="color:#2B7FFF" i],
+html[data-theme="light"] [style*="color:#5B9FFF" i] { color: var(--blue-text) !important; }
+
+html[data-theme="light"] [style*="color:#A3ACBA" i],
+html[data-theme="light"] [style*="color:#C5CBD6" i] { color: var(--text-soft) !important; }
+
+html[data-theme="light"] [style*="color:#A78BFA" i],
+html[data-theme="light"] [style*="color: #A78BFA" i] { color: var(--purple-text) !important; }
+html[data-theme="light"] [style*="color:#EF4444" i] { color: #B91C1C !important; }
+
+/* ── Inline backgrounds ── */
+html[data-theme="light"] [style*="background:#0B0F19" i],
+html[data-theme="light"] [style*="background: #0B0F19" i] { background: var(--bg) !important; }
+html[data-theme="light"] [style*="background:#111827" i],
+html[data-theme="light"] [style*="background: #111827" i] { background: var(--surface) !important; }
+html[data-theme="light"] [style*="background:#1F2937" i] { background: var(--border) !important; }
+html[data-theme="light"] [style*="background:#374151" i] { background: var(--border-strong) !important; }
+html[data-theme="light"] [style*="linear-gradient(transparent, #0B0F19)" i] {
+  background: linear-gradient(transparent, var(--bg)) !important;
+}
+
+/* ── Inline borders (colour only; width/style stay as authored) ── */
+html[data-theme="light"] [style*="solid #1F2937" i],
+html[data-theme="light"] [style*="solid #374151" i] { border-color: var(--border) !important; }
+html[data-theme="light"] [style*="dashed #4B5563" i],
+html[data-theme="light"] [style*="solid #4B5563" i] { border-color: var(--border-strong) !important; }
+html[data-theme="light"] [style*="border:1px solid #00D4AA" i] { border-color: var(--cyan-ring) !important; }
+
+/* ── SVG: text ── */
+html[data-theme="light"] svg text[fill="#8B95A5"],
+html[data-theme="light"] svg text[fill="#6B7280"],
+html[data-theme="light"] svg text[fill="#4B5563"] { fill: var(--muted); }
+html[data-theme="light"] svg text[fill="#F8F9FA"] { fill: var(--text); }
+html[data-theme="light"] svg text[fill="#00D4AA"] { fill: var(--cyan-text); }
+html[data-theme="light"] svg text[fill="#F5A623"] { fill: var(--amber-text); }
+html[data-theme="light"] svg text[fill="#5B9FFF"],
+html[data-theme="light"] svg text[fill="#2B7FFF"] { fill: var(--blue-text); }
+html[data-theme="light"] svg text[fill="#EF4444"] { fill: #B91C1C; }
+
+/* ── SVG: panels, walls, gradients, marks ── */
+html[data-theme="light"] svg [fill="#0B0F19"] { fill: var(--surface-2); }
+html[data-theme="light"] svg [fill="#111827"] { fill: var(--surface); }
+html[data-theme="light"] svg [stroke="#1F2937"] { stroke: var(--border); }
+html[data-theme="light"] svg [stroke="#374151"] { stroke: var(--border-strong); }
+html[data-theme="light"] svg [fill="#2E4057"] { fill: var(--hypha-wall); }
+html[data-theme="light"] svg [stroke="#2E4057"] { stroke: var(--hypha-wall); }
+html[data-theme="light"] svg stop[stop-color="#141F31"] { stop-color: var(--cyto-top); }
+html[data-theme="light"] svg stop[stop-color="#0E1826"] { stop-color: var(--cyto-bottom); }
+html[data-theme="light"] svg stop[stop-color="#132033"] { stop-color: var(--cyto-top); }
+html[data-theme="light"] svg stop[stop-color="#0E1826"] { stop-color: var(--cyto-bottom); }
+html[data-theme="light"] svg [fill="#4B5563"] { fill: var(--dot-dim); }
+html[data-theme="light"] svg [stroke="#4B5563"] { stroke: var(--dot-dim); }
+
+/* diagram marks: darker cyan/amber so they clear 3:1 on white */
+html[data-theme="light"] svg :not(text)[fill="#00D4AA"] { fill: var(--cyan-mark); }
+html[data-theme="light"] svg [stroke="#00D4AA"] { stroke: var(--cyan-mark); }
+html[data-theme="light"] svg :not(text)[fill="#F5A623"] { fill: var(--amber-mark); }
+html[data-theme="light"] svg [stroke="#F5A623"] { stroke: var(--amber-mark); }
+html[data-theme="light"] svg [stroke="#8B95A5"] { stroke: var(--muted); }
+html[data-theme="light"] svg :not(text)[fill="#8B95A5"] { fill: var(--muted); }
+
+/* ── Theme toggle button ── */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 200ms, border-color 200ms, background 200ms;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--border-strong); }
+.theme-toggle svg { width: 18px; height: 18px; display: block; }
+/* Show the icon of the mode you would switch TO */
+.theme-toggle .icon-moon { display: none; }
+html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+/* ── Print: always the light palette, no chrome ── */
+@media print {
+  .navbar, .mobile-menu, .skip-link, .theme-toggle, #hyphal-canvas { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff !important; }
+  .reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }
+  section { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #475569; }
 }

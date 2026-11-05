@@ -611,8 +611,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .mech-figure {
     margin: 0 0 3rem;
     padding: 1.75rem;
-    background: #111827;
-    border: 1px solid #1F2937;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
   }
   .mech-cap-top { margin: 0; }
@@ -636,6 +636,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </style>
 
 <script>
+const pal = () => (window as any).sivoroPalette();
 // ─── Tab switching ────────────────────────────────────────────────
 document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -678,21 +679,21 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     const poreH = 24;
 
     // --- Cell wall (horizontal bar) ---
-    ctx.fillStyle = '#1F2937';
+    ctx.fillStyle = pal().light ? pal().border2 : '#1F2937';
     ctx.fillRect(0, poreY - poreH / 2 - 8, W, 8);
     ctx.fillRect(0, poreY + poreH / 2, W, 8);
 
     // Pore opening
-    ctx.fillStyle = '#111827';
+    ctx.fillStyle = pal().surface;
     ctx.fillRect(cx - poreW / 2, poreY - poreH / 2, poreW, poreH);
 
     // Pore rim (SPA1-ePDZ anchor)
-    ctx.strokeStyle = '#2B7FFF';
+    ctx.strokeStyle = pal().blue;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.rect(cx - poreW / 2, poreY - poreH / 2, poreW, poreH);
     ctx.stroke();
-    ctx.fillStyle = '#2B7FFF';
+    ctx.fillStyle = pal().blue;
     ctx.font = 'bold 8px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('SPA1-ePDZ anchor', cx, poreY + poreH / 2 + 18);
@@ -701,7 +702,7 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     const flowAlpha = 1 - plugPos;
     if (flowAlpha > 0.05) {
       ctx.globalAlpha = flowAlpha;
-      ctx.strokeStyle = '#00D4AA';
+      ctx.strokeStyle = pal().cyan;
       ctx.lineWidth = 2;
       // Downward flow through pore
       for (let i = -1; i <= 1; i++) {
@@ -727,8 +728,8 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     // Glow when lit
     if (lightPulse > 0) {
       const glow = ctx.createRadialGradient(plugX, plugY, 2, plugX, plugY, 40);
-      glow.addColorStop(0, `rgba(43,127,255,${lightPulse * 0.5})`);
-      glow.addColorStop(1, 'rgba(43,127,255,0)');
+      glow.addColorStop(0, `rgba(${pal().blueRgb},${lightPulse * 0.5})`);
+      glow.addColorStop(1, `rgba(${pal().blueRgb},0)`);
       ctx.beginPath();
       ctx.arc(plugX, plugY, 40, 0, Math.PI * 2);
       ctx.fillStyle = glow;
@@ -738,11 +739,11 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     ctx.beginPath();
     ctx.arc(plugX, plugY, r, 0, Math.PI * 2);
     const plugGrad = ctx.createRadialGradient(plugX - 5, plugY - 5, 2, plugX, plugY, r);
-    plugGrad.addColorStop(0, lit ? '#4B91FF' : '#00D4AA');
+    plugGrad.addColorStop(0, lit ? '#4B91FF' : pal().cyan);
     plugGrad.addColorStop(1, lit ? '#1a50CC' : '#007A5E');
     ctx.fillStyle = plugGrad;
     ctx.fill();
-    ctx.strokeStyle = lit ? '#2B7FFF' : '#00D4AA';
+    ctx.strokeStyle = lit ? pal().blue : pal().cyan;
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
@@ -756,7 +757,7 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     // Light ray
     if (lightPulse > 0.1) {
       ctx.globalAlpha = lightPulse * 0.6;
-      ctx.strokeStyle = '#2B7FFF';
+      ctx.strokeStyle = pal().blue;
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
@@ -767,7 +768,7 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
 
       // 450nm label
       ctx.globalAlpha = lightPulse;
-      ctx.fillStyle = '#2B7FFF';
+      ctx.fillStyle = pal().blue;
       ctx.font = '9px Inter, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('450 nm', 22, 18);
@@ -775,7 +776,7 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     }
 
     // Status text (top right)
-    ctx.fillStyle = flowAlpha > 0.5 ? '#00D4AA' : '#EF4444';
+    ctx.fillStyle = flowAlpha > 0.5 ? pal().cyan : pal().red;
     ctx.font = 'bold 9px Inter, sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText(flowAlpha > 0.5 ? 'Flow OPEN' : 'Flow BLOCKED', W - 8, 18);
@@ -797,13 +798,16 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     if (lit) {
       label.textContent = 'LIT (450 nm) — Flow BLOCKED';
       label.style.background = 'rgba(239,68,68,0.15)';
-      label.style.color = '#EF4444';
+      label.style.color = pal().red;
     } else {
       label.textContent = 'DARK — Flow OPEN';
       label.style.background = 'rgba(0,212,170,0.15)';
-      label.style.color = '#00D4AA';
+      label.style.color = pal().cyanText;
     }
   });
+
+  // Keep the state label legible when the theme flips.
+  window.addEventListener('themechange', () => { label.style.color = lit ? pal().red : pal().cyanText; });
 
   // Auto-play when tab is visible
   const tabValve = document.querySelector('[data-tab="valve"]')!;
@@ -813,7 +817,7 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
       lit = !lit;
       label.textContent = lit ? 'LIT (450 nm) — Flow BLOCKED' : 'DARK — Flow OPEN';
       label.style.background = lit ? 'rgba(239,68,68,0.15)' : 'rgba(0,212,170,0.15)';
-      label.style.color = lit ? '#EF4444' : '#00D4AA';
+      label.style.color = lit ? pal().red : pal().cyanText;
       cycle++;
       if (cycle >= 4) clearInterval(autoId);
     }, 2000);
@@ -895,7 +899,7 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     canvas.style.height = H + 'px';
     ctx.scale(dpr, dpr);
 
-    ctx.fillStyle = '#0B0F19';
+    ctx.fillStyle = pal().inset;
     ctx.fillRect(0, 0, W, H);
 
     // Draw segments
@@ -904,7 +908,7 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
       ctx.beginPath();
       ctx.moveTo(p1.x, p1.y);
       ctx.lineTo(p2.x, p2.y);
-      ctx.strokeStyle = lv <= 1 ? '#00D4AA' : '#2B7FFF';
+      ctx.strokeStyle = lv <= 1 ? pal().cyan : pal().blue;
       ctx.lineWidth = lv === 0 ? 3 : lv === 1 ? 2.5 : lv === 2 ? 2 : 1.5;
       ctx.stroke();
     });
@@ -914,9 +918,9 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
       const c = toCanvas(p.x, p.y);
       ctx.beginPath();
       ctx.arc(c.x, c.y, Math.max(3, 6 * scale), 0, Math.PI * 2);
-      ctx.fillStyle = '#F5A623';
+      ctx.fillStyle = pal().amber;
       ctx.fill();
-      ctx.strokeStyle = '#0B0F19';
+      ctx.strokeStyle = pal().inset;
       ctx.lineWidth = 1;
       ctx.stroke();
     });
@@ -926,16 +930,16 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
     ctx.beginPath();
     ctx.arc(center.x, center.y, Math.max(6, 12 * scale), 0, Math.PI * 2);
     const rg = ctx.createRadialGradient(center.x, center.y, 2, center.x, center.y, 14 * scale);
-    rg.addColorStop(0, '#00D4AA');
-    rg.addColorStop(1, 'rgba(0,212,170,0.3)');
+    rg.addColorStop(0, pal().cyan);
+    rg.addColorStop(1, `rgba(${pal().cyanRgb},0.3)`);
     ctx.fillStyle = rg;
     ctx.fill();
-    ctx.strokeStyle = '#00D4AA';
+    ctx.strokeStyle = pal().cyan;
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
     // Label
-    ctx.fillStyle = '#8B95A5';
+    ctx.fillStyle = pal().muted;
     ctx.font = '10px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Chow reservoir', center.x, center.y - 16 * scale - 4);
@@ -1007,5 +1011,6 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
   }, { threshold: 0.1 });
   obs.observe(canvas);
   window.addEventListener('resize', draw);
+  window.addEventListener('themechange', draw);
 })();
 </script>

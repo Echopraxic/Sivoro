@@ -29,6 +29,43 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <meta name="color-scheme" content="dark light" />
+    <!-- Theme: runs before first paint so there is no flash. Stored choice wins, else the OS setting. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var t = null;
+        try { t = localStorage.getItem('sivoro-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        root.setAttribute('data-theme', t);
+
+        // Canvas drawing code cannot read CSS variables from a fill style, so it asks for this.
+        window.sivoroPalette = function () {
+          var light = root.getAttribute('data-theme') === 'light';
+          return light ? {
+            light: true,
+            bg: '#FFFFFF', surface: '#F1F5F9', surface2: '#EEF2F7', inset: '#EEF2F7',
+            label: '#475569', faint: 'rgba(71,85,105,0.5)',
+            border: '#D3DBE6', border2: '#B3BECD', dim: '#94A3B8',
+            muted: '#475569', text: '#0B0F19',
+            cyan: '#00A37C', cyanText: '#047857', cyanRgb: '0,163,124',
+            amber: '#D97706', amberText: '#A3480A', amberRgb: '217,119,6',
+            blue: '#1D4ED8', blueRgb: '29,78,216', red: '#B91C1C'
+          } : {
+            light: false,
+            bg: '#0B0F19', surface: '#111827', surface2: '#1A2130', inset: '#0B0F19',
+            label: '#4B5563', faint: 'rgba(139,149,165,0.25)',
+            border: '#1F2937', border2: '#374151', dim: '#4B5563',
+            muted: '#8B95A5', text: '#F8F9FA',
+            cyan: '#00D4AA', cyanText: '#00D4AA', cyanRgb: '0,212,170',
+            amber: '#F5A623', amberText: '#F5A623', amberRgb: '245,166,35',
+            blue: '#2B7FFF', blueRgb: '43,127,255', red: '#EF4444'
+          };
+        };
+      })();
+    </script>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
 
@@ -107,6 +144,58 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
       <slot />
     </main>
     <Footer />
+
+    <!-- Theme toggle behaviour -->
+    <script>
+      const root = document.documentElement;
+      const KEY = 'sivoro-theme';
+      const isLight = () => root.getAttribute('data-theme') === 'light';
+
+      const sync = () => {
+        document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(isLight()));
+        });
+        // Deck links follow the active theme: light visitors get the light PDF.
+        document.querySelectorAll<HTMLAnchorElement>('[data-deck-link]').forEach((a) => {
+          const variant = a.dataset.deckLink;           // 'follow' | 'other'
+          const want = variant === 'follow' ? (isLight() ? 'light' : 'dark') : (isLight() ? 'dark' : 'light');
+          const base = a.dataset.deckBase!;
+          a.href = want === 'light' ? base.replace('.pdf', '-light.pdf') : base;
+          const label = a.querySelector<HTMLElement>('[data-deck-label]');
+          if (label) {
+            label.textContent = (variant === 'follow'
+              ? (isLight() ? 'Download Pitch Deck, light (PDF)' : 'Download Pitch Deck (PDF)')
+              : (isLight() ? 'Dark version (PDF)' : 'Light version (PDF)'));
+          }
+        });
+      };
+
+      const apply = (t: 'light' | 'dark', persist: boolean) => {
+        root.setAttribute('data-theme', t);
+        if (persist) { try { localStorage.setItem(KEY, t); } catch (e) {} }
+        sync();
+        window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: t } }));
+      };
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+        b.addEventListener('click', () => apply(isLight() ? 'dark' : 'light', true));
+      });
+
+      // Follow the OS only while the visitor has not made their own choice.
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      mq.addEventListener?.('change', (e) => {
+        let stored: string | null = null;
+        try { stored = localStorage.getItem(KEY); } catch (err) {}
+        if (stored !== 'light' && stored !== 'dark') apply(e.matches ? 'light' : 'dark', false);
+      });
+
+      // Printing always uses the light palette so it does not burn ink.
+      let before: string | null = null;
+      window.addEventListener('beforeprint', () => { before = root.getAttribute('data-theme'); root.setAttribute('data-theme', 'light'); window.dispatchEvent(new CustomEvent('themechange')); });
+      window.addEventListener('afterprint', () => { if (before) root.setAttribute('data-theme', before); window.dispatchEvent(new CustomEvent('themechange')); });
+
+      sync();
+    </script>
 
     <!-- Global tabs: ARIA wiring + arrow-key navigation for every [role=tablist] -->
     <script>

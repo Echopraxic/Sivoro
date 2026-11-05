@@ -249,6 +249,7 @@ const tamData = [
 </BaseLayout>
 
 <script>
+const pal = () => (window as any).sivoroPalette();
 // Animate TAM bars on scroll
 (function() {
   const container = document.getElementById('tam-chart');
@@ -271,13 +272,13 @@ const tamData = [
   function draw() {
     const W = canvas.offsetWidth, H = canvas.offsetHeight;
     canvas.width = W; canvas.height = H;
-    ctx.fillStyle = '#111827';
+    ctx.fillStyle = pal().surface;
     ctx.fillRect(0, 0, W, H);
 
     const data = [
-      { label: 'Academic\nMicrofluidics', value: 500, color: '#00D4AA', year: '2026' },
-      { label: 'Organ-on-Chip', value: 2000, color: '#2B7FFF', year: '2030' },
-      { label: 'PDMS\nReplacement', value: 5000, color: '#F5A623', year: '2029+' },
+      { label: 'Academic\nMicrofluidics', value: 500, color: pal().cyan, year: '2026' },
+      { label: 'Organ-on-Chip', value: 2000, color: pal().blue, year: '2030' },
+      { label: 'PDMS\nReplacement', value: 5000, color: pal().amber, year: '2029+' },
     ];
 
     const maxVal = 5000;
@@ -288,14 +289,14 @@ const tamData = [
     const gap = mW / data.length;
 
     // Y axis label
-    ctx.fillStyle = '#4B5563'; ctx.font = '9px Inter, sans-serif';
+    ctx.fillStyle = pal().label; ctx.font = '9px Inter, sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText('$5B', pad.l - 4, pad.t + 8);
     ctx.fillText('$2.5B', pad.l - 4, pad.t + mH / 2 + 4);
     ctx.fillText('$0', pad.l - 4, pad.t + mH + 4);
 
     // Gridline
-    ctx.strokeStyle = '#1F2937'; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+    ctx.strokeStyle = pal().border; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
     ctx.beginPath();
     ctx.moveTo(pad.l, pad.t + mH / 2); ctx.lineTo(pad.l + mW, pad.t + mH / 2);
     ctx.stroke(); ctx.setLineDash([]);
@@ -323,7 +324,7 @@ const tamData = [
       ctx.fillText(d.value >= 1000 ? '$' + d.value / 1000 + 'B+' : '$' + d.value + 'M', bx + barW / 2, by - 6);
 
       // X label
-      ctx.fillStyle = '#8B95A5';
+      ctx.fillStyle = pal().muted;
       ctx.font = '9px Inter, sans-serif';
       const lines = d.label.split('\n');
       lines.forEach((ln, li) => ctx.fillText(ln, bx + barW / 2, pad.t + mH + 14 + li * 12));
@@ -333,5 +334,6 @@ const tamData = [
   const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { draw(); o.disconnect(); } }, { threshold: 0.2 });
   o.observe(canvas);
   window.addEventListener('resize', draw);
+  window.addEventListener('themechange', draw);
 })();
 </script>

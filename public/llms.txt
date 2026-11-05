@@ -12,7 +12,7 @@ All computational phases are complete. Two biophysical measurements now determin
 - **Stage:** Pre-seed. Computational phases complete (metabolic modeling, KO screen, structural prediction, scaffold design). Two biophysical validation gates are the next work.
 - **IP:** US provisional application 64/087,071, filed June 10, 2026 — 5 claim families covering the orthogonal chassis, the optogenetic valve constructs, the H-tree scaffold geometry, and the screening method. Michael McKenna is sole applicant; owned outright with no institutional encumbrance.
 - **Round:** Seed · $1.5M · Pre-money $6M · Post-money $7.5M · 18-month runway · planned for Q1 2027. Series A (~$5M) planned for Q4 2027. The round starts with two validation gates (SEC-MALS and BLI) and carries the work through chassis construction to a prototype chip. Sivoro is also pursuing non-dilutive federal funding alongside it.
-- **Pitch deck:** https://sivoro.bio/documents/sivoro-pitch-deck.pdf (to be published)
+- **Pitch deck:** https://sivoro.bio/documents/sivoro-pitch-deck.pdf (dark) and https://sivoro.bio/documents/sivoro-pitch-deck-light.pdf (light, print-friendly). Same 14 slides in both.
 - **Operating model:** Sivoro does not operate a laboratory. Wet-lab work is contracted — gene synthesis and cloning commercially, protein expression / SEC-MALS / BLI at university core facilities on a fee-for-service basis, all in the United States.
 - **Contact:** hello@sivoro.bio (all inquiries, including investors)
 
