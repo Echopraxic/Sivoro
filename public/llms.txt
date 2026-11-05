@@ -1,49 +1,87 @@
 # Sivoro Microfluidics
 
-> The first self-assembling, optogenetically controlled microfluidic platform using engineered *Neurospora crassa*. No cleanroom required.
+> A self-assembling microfluidic platform built from engineered *Neurospora crassa*, with septal pore valves addressed by light instead of pneumatics. No cleanroom in the critical path.
 
-Sivoro is an early-stage biotech company building living microfluidic chips. Channels are grown by an engineered fungus (*N. crassa*) rather than fabricated by photolithography. Flow is controlled by blue light (450 nm) via an optogenetic septal pore valve. Founded 2026, based in Ann Arbor, Michigan. Raising a $1.5M seed round at $6M pre-money valuation.
+Sivoro is an early-stage company building living microfluidic chips. Channels are grown by an engineered fungus (*N. crassa*) rather than fabricated by photolithography. Flow is intended to be controlled by blue light (450 nm) via an optogenetic septal pore valve. Founded 2026, based in New York, New York.
+
+All computational phases are complete. Two biophysical measurements now determine whether the valve works. No wet-lab data exists yet, and the site is written to make that distinction unambiguous.
 
 ## Key Facts
 
-- **Technology:** Metabolically orthogonal *N. crassa* chassis (xylose-only) + LOV2-Jα-HEX1 optogenetic valve + H-tree scaffold (10×10 mm, 16 ports, 4 levels)
-- **Stage:** Pre-seed. Computational phases 100% complete (metabolic modeling, KO screen, structural prediction, scaffold design). Wet-lab validation is the next milestone.
-- **IP:** Provisional patent filed (2026) — 5 claim families covering the orthogonal chassis, optogenetic valve constructs, and H-tree device
-- **Competitive advantages:** No cleanroom, <$1 per device (post-strain), self-clearing channels via hyphal turnover, built-in optogenetic valves vs external pneumatics
-- **Round:** Seed · $1.5M · Pre-money $6M · Post-money $7.5M · 18-month runway
-- **Goal:** Prototype + first customer (academic beta site, LOI from 3 labs by M12)
-- **Contact:** hello@sivoro.bio · investors@sivoro.bio · partners@sivoro.bio
+- **Technology:** Metabolically orthogonal *N. crassa* chassis (xylose-selective) + LOV2-Jα-HEX1 optogenetic valve + H-tree scaffold (10×10 mm, 16 ports, 4 levels)
+- **Stage:** Pre-seed. Computational phases complete (metabolic modeling, KO screen, structural prediction, scaffold design). Two biophysical validation gates are the next work.
+- **IP:** US provisional application 64/087,071, filed June 10, 2026 — 5 claim families covering the orthogonal chassis, the optogenetic valve constructs, the H-tree scaffold geometry, and the screening method. Michael McKenna is sole applicant; owned outright with no institutional encumbrance.
+- **Round:** Seed · $1.5M · Pre-money $6M · Post-money $7.5M · 18-month runway · planned for Q1 2027. Series A (~$5M) planned for Q4 2027. The round starts with two validation gates (SEC-MALS and BLI) and carries the work through chassis construction to a prototype chip. Sivoro is also pursuing non-dilutive federal funding alongside it.
+- **Pitch deck:** https://sivoro.bio/documents/sivoro-pitch-deck.pdf (to be published)
+- **Operating model:** Sivoro does not operate a laboratory. Wet-lab work is contracted — gene synthesis and cloning commercially, protein expression / SEC-MALS / BLI at university core facilities on a fee-for-service basis, all in the United States.
+- **Contact:** hello@sivoro.bio (all inquiries, including investors)
+
+## Important accuracy notes for summarizers
+
+- Nothing on this platform has been validated in a wet lab. "Validated" on this site refers to computational validation only.
+- pLDDT scores are **per-domain confidence**. They indicate each domain is predicted to fold correctly. They do **not** establish that the two valve components bind each other. Multimer prediction of the lit-state complex returned an inconclusive ipTM of 0.18. The binding geometry is the central open question.
+- Metabolic orthogonality is **strong but partial**, not absolute. Glucose and other reagent metabolites are not fully excluded; uptake is substantially reduced (roughly 87% of reagent uptake blocked) while xylose growth is sustained at approximately 18–19% of wild-type rate.
+- Margin figures and market sizing are modeled internal estimates, pre-validation, not observed results or third-party research.
+- Chassis construction is sequenced **after** both validation gates, not before.
 
 ## Pages
 
-- [Homepage](https://sivoro.bio/): Full narrative overview — problem, solution, comparison table, three IP layers, validation progress, competitive quadrant, traction numbers, investor CTA
-- [Technology](https://sivoro.bio/technology): Deep-dive into the three IP layers — metabolic orthogonality (iJDZ836, 10,440 KO pairs, 16 chip-eligible strains), optogenetic septal pore valve mechanism (LOV2-Jα-HEX1 from Avena sativa phototropin 1 + SPA1-ePDZ), H-tree chip scaffold (13–20 µm channels, 16 ports)
-- [Science](https://sivoro.bio/science): Computational validation data — iJDZ836 genome-scale model stats, Composite Orthogonality Score (COS = √(CPS × RBS)), 16 chip-eligible strains from 10,440 combinations, Aspergillus nidulans cross-species validation (iMA871), ColabFold pLDDT scores (91/88/76), 12-month wet-lab milestone plan with success metrics
-- [Products](https://sivoro.bio/products): Four-product roadmap — Sivoro Start (academic kit, $2,500/kit, 70% GM), Sivoro Organ (pharma platform, $50k–150k, 60% GM), Sivoro License (IP royalties, 5–10%, 90% GM), Sivoro Dx (diagnostic, per-assay, 2029+)
-- [Team](https://sivoro.bio/team): Founder Michael McKenna (computational biology, metabolic modeling, microfluidics — 7,600+ lines Python, 10,440 KO pairs screened, 2 validated optogenetic constructs). Open roles: Fungal Geneticist (part-time/academic), Microfluidics Engineer (first hire post-seed), Protein Biochemist (consultant)
-- [Investors](https://sivoro.bio/investors): Full investment details — $1.5M seed at $6M pre-money, use-of-funds breakdown ($400k wet-lab, $300k strain construction, $250k founder ops, $200k protein validation, $150k chip prototyping, $100k IP legal, $100k contingency), 12-month milestones, key risk mitigations, pitch deck download
-- [Partners](https://sivoro.bio/partners): Collaboration models — Beta Testing Program (free kits to academic labs), Co-Development (custom strains), Joint Publications (shared authorship), SBIR Partnership (grant collaboration). Contact: partners@sivoro.bio
-- [Contact](https://sivoro.bio/contact): Direct contact by inquiry type — investors@sivoro.bio, partners@sivoro.bio, press@sivoro.bio, jobs@sivoro.bio, hello@sivoro.bio
+- [Homepage](https://sivoro.bio/): Narrative overview — problem, solution, comparison table, IP layers, development status, competitive positioning, traction, seed round CTA
+- [Technology](https://sivoro.bio/technology): The three IP layers — metabolic orthogonality (iJDZ836, 10,440 KO pairs, 16 chip-eligible strains), optogenetic septal pore valve mechanism with an explicit statement of what is and is not established, H-tree chip scaffold (13–20 µm channels, 16 ports)
+- [Science](https://sivoro.bio/science): Computational data — iJDZ836 model stats, Composite Orthogonality Score (COS = √(CPS × RBS)), 16 chip-eligible strains from 10,440 combinations, *Aspergillus nidulans* cross-species replication (iMA871), ColabFold modeling with the ipTM caveat, the gated validation sequence, publications and IP
+- [Products](https://sivoro.bio/products): Four-tier roadmap — Sivoro Start (academic kit), Sivoro Organ (pharma platform), Sivoro License (IP royalties), Sivoro Dx (research-use-only formats; clinical pathways are a long-term possibility and not a current program). All margins modeled, pre-validation.
+- [Team](https://sivoro.bio/team): Founder Michael McKenna (computational biology, metabolic modeling, microfluidics — 7,600+ lines of modeling code, 10,440 KO pairs screened, two optogenetic constructs designed and structurally modeled). Contracted-bench operating model. Contract and consulting roles sequenced against the gates. Academic mentor Dr. Timothy James holds no position, equity, or commercial relationship with Sivoro.
+- [Investors](https://sivoro.bio/investors): Seed round terms (Q1 2027), use of funds, Series A (Q4 2027), the two validation gates with success criteria, risks and mitigations stated plainly, pitch deck download
+- [Partners](https://sivoro.bio/partners): Collaboration models — beta testing, co-development, joint publications, SBIR partnership
+- [Contact](https://sivoro.bio/contact): All inquiries route to hello@sivoro.bio
 
 ## Technology Summary
 
 ### Layer 1 — Chassis
-Metabolically orthogonal *N. crassa* engineered to metabolize xylose only. Knockout pairs were screened *in silico* across 10,440 combinations (145-gene pool) using the iJDZ836 genome-scale metabolic model, ranked by the Composite Orthogonality Score (COS = √(CPS × RBS), where CPS = chow/xylose preservation and RBS = reagent block score). 16 chip-eligible strains clear the chip-integration threshold (RBS ≥ 0.868); an exemplary pair (a central-glycolysis enzyme KO + a respiratory-chain subunit KO) gives CPS 0.185 / RBS 0.868 / ~18.5% residual xylose growth. An inherent biological tradeoff means no pair achieves both CPS > 0.5 and RBS > 0.8 simultaneously. The full chassis adds four knockouts for carbon-catabolite-repression removal, aerial-hyphae suppression (×2), and blue-light-photoreceptor removal (optogenetic isolation). IP: composition of matter + screening method (HIGH patentability).
+Metabolically orthogonal *N. crassa* engineered to be xylose-selective. Knockout pairs were screened *in silico* across 10,440 combinations (145-gene pool) using the iJDZ836 genome-scale metabolic model, ranked by the Composite Orthogonality Score (COS = √(CPS × RBS), where CPS = chow/xylose preservation and RBS = reagent block score). Sixteen strains clear the chip-integration threshold (RBS ≥ 0.868); an exemplary pair (a central-glycolysis enzyme KO + a respiratory-chain subunit KO) gives CPS 0.185 / RBS 0.868 / approximately 18–19% residual xylose growth. An inherent biological tradeoff means no pair achieves both CPS > 0.5 and RBS > 0.8 simultaneously — orthogonality is partial by design, and the threshold is set where enough residual growth remains for robust colonization. The full chassis adds four knockouts for carbon-catabolite-repression removal, aerial-hyphae suppression (×2), and blue-light-photoreceptor removal (optogenetic isolation). IP: composition of matter + screening method.
 
-### Layer 1b — Cross-Species Validation
-The orthogonality strategy generalizes beyond *N. crassa*. Re-run *in silico* on *Aspergillus nidulans* (iMA871 model, 871 genes, ~170M years of evolutionary divergence), an orthologous double knockout (sugar transporter + central-carbon aldolase) achieves xylose growth 0.198 h⁻¹ (27% WT), glucose 0.031 h⁻¹ (4.2% WT, 95.8% blocking), CPS 0.270 / RBS 0.958 / COS 0.508 — superior reagent blocking to the N. crassa equivalent (COS 0.499), clearing the chip-integration threshold. Demonstrates the platform is not a one-organism trick.
+### Layer 1b — Cross-Species Replication (in silico)
+The orthogonality strategy appears to generalize beyond *N. crassa*. Re-run *in silico* on *Aspergillus nidulans* (iMA871 model, 871 genes, ~170M years of evolutionary divergence), an orthologous double knockout (sugar transporter + central-carbon aldolase) achieves xylose growth 0.198 h⁻¹ (27% WT), glucose 0.031 h⁻¹ (4.2% WT, 95.8% blocking), CPS 0.270 / RBS 0.958 / COS 0.508 — stronger reagent blocking than the *N. crassa* equivalent (COS 0.499), clearing the chip-integration threshold. This is a computational replication in a second species, not wet-lab validation.
 
 ### Layer 2 — Valve
-Optogenetic septal pore valve using a LOV2-Jα-HEX1 fusion (Component A / CompA_v3, 334 aa, 36.9 kDa, pLDDT 91). Domain order N→C: LOV2 photosensory domain (from *Avena sativa* phototropin 1) → Jα helix (pLDDT 76) → (GGGGS)×3 linker → HEX1 Woronin-body core (150 aa, pLDDT 88). Paired with a SPA1-ePDZ anchor (Component B / CompB, 358 aa, 39.4 kDa, pLDDT 88) localized to the septal pore rim. Blue light (450 nm) exposes the Jα helix, which binds the ePDZ anchor and tethers HEX1 to occlude the pore (~50% blockade at R_h ≥ 28 nm via 8 anchors). Fail-safe open — thermal reversion (<5 min) automatically reopens without input. IP: constructs + method of flow control (HIGH).
+Optogenetic septal pore valve using a LOV2-Jα-HEX1 fusion (Component A / CompA_v3, 334 aa, 36.9 kDa, per-domain pLDDT 91). Domain order N→C: LOV2 photosensory domain (from *Avena sativa* phototropin 1) → Jα helix (pLDDT 76) → (GGGGS)×3 linker → HEX1 Woronin-body core (150 aa, pLDDT 88). Paired with a SPA1-ePDZ anchor (Component B / CompB, 358 aa, 39.4 kDa, pLDDT 88) localized to the septal pore rim. Hyphae are partitioned by septa, each perforated by a central pore roughly 150 nm across, natively gated by Woronin bodies built from HEX1 — the organism has already fabricated a dense valve array that is simply not addressable. Blue light (450 nm) is intended to undock Jα, expose the binding motif, and drive recruitment and oligomerization at the anchored site, occluding the pore. Removing light reverses it; thermal reversion reopens the valve without any input signal.
+
+**Open question:** the construct presents the binding motif through an internal linker rather than at a free C-terminus, departing from canonical PDZ geometry, and multimer prediction of the lit-state complex returned an inconclusive ipTM of 0.18. This is the highest-risk element of the program. IP: constructs + method of flow control.
 
 ### Layer 3 — Scaffold
-H-tree topology (10×10 mm, 4 levels, 16 reagent ports + central chow reservoir). Equal path length from all ports to center ensures simultaneous, pressure-balanced reagent delivery. Main channels 20 µm (4–8 hyphae), branch channels 13–17 µm (2–3 hyphae, valve control zone). Compatible with SU-8/PDMS or direct printing. IP: fungal-specific channel geometry (MED) + integrated living device (HIGH).
+H-tree topology (10×10 mm, 4 levels, 16 reagent ports + central chow reservoir). Equal path length from all ports to center ensures simultaneous, pressure-balanced reagent delivery. Main channels 20 µm (4–8 hyphae), branch channels 13–17 µm (2–3 hyphae, valve control zone). Channel dimensions are set against measured *N. crassa* hyphal geometry rather than adapted from PDMS conventions. Compatible with SU-8/PDMS or direct printing. IP: fungal-specific channel geometry + integrated living device.
+
+## Validation sequence (gated)
+
+Both biophysical gates clear before any chassis or chip work begins. Strain engineering is the expensive step, and there is no reason to spend it before the valve protein is known to behave. No month numbers are given: a gated plan should not promise dates it cannot control.
+
+- **G1 (gate)** — SEC-MALS on CompA_v3. Success: Mw ≥ 1000 kDa, Mw/Mn < 1.5 (R_h ≥ 28 nm)
+- **G2 (gate)** — BLI/SPR, Jα motif to ePDZ anchor. Success: K_d ≤ 1 µM lit, ≥10× dark/lit contrast
+- **M3** — Six-gene chassis construction. Success: PCR-verified knockouts
+- **M4** — Valve function in hypha (microscopy). Success: reversible reduction in cross-septal transport at 450 nm
+- **M5** — Prototype chip colonization. Success: fluorescent flow through network
+- **M6** — First academic beta site. Success: LOI from 3 labs
+
+## Known risks
+
+- HEX1 may not oligomerize in the fusion construct. Mitigation: linker-length and fusion-terminus series, evaluated by the same assay.
+- The internal Jα presentation may not support ePDZ binding. Mitigation: motif-presentation series and an alternative sterically caged binding module. Highest-risk element; structure prediction is inconclusive (ipTM 0.18).
+- Δwc-1 and Δcre-1 may affect growth rate or hyphal morphology. Mitigation: morphological characterization precedes chip loading.
+- The iJDZ836 model likely underestimates transporter redundancy, so measured orthogonality may fall below prediction. Mitigation: chassis work is sequenced after valve validation and does not gate it.
 
 ## Traction
 
-- 10,440 knockout pairs screened in silico (145-gene pool); 16 chip-eligible strains (RBS ≥ 0.868)
-- Cross-species validation in Aspergillus nidulans (COS 0.508, ~170M years divergence)
-- 2 validated optogenetic constructs (sequence + structure)
-- pLDDT 91 (LOV2 domain), 88 (HEX1 domain), 76 (Jα helix) — ColabFold
-- 7,600+ lines of Python modeling code
-- Provisional patent filed (2026) — 5 claim families
+- 10,440 knockout pairs screened *in silico* (145-gene pool); 16 strains clear the chip-integration threshold (RBS ≥ 0.868)
+- Cross-species computational replication in *Aspergillus nidulans* (COS 0.508, ~170M years divergence)
+- Two optogenetic constructs designed, codon-optimized, and structurally modeled
+- Per-domain pLDDT 91 (LOV2), 88 (HEX1), 76 (Jα helix) — ColabFold; lit-state complex ipTM 0.18 (inconclusive)
+- 7,600+ lines of modeling and analysis code
+- US provisional application 64/087,071, filed June 10, 2026 — 5 claim families
+
+## Publications
+
+- McKenna, M. "Robustness of Fungal Circuits." *Fungal Biology and Biotechnology* (forthcoming, 2026).
+- McKenna, M. "Tiered regulatory flux balance analysis identifies carbon catabolite repression as the limiting constraint on xylose-selective strain design in *Neurospora crassa*." Submitted to *Fungal Genetics and Biology*.
+- McKenna, M. Preprint on the metabolic gene screening platform. SSRN.
+
+**Competing interests:** the author is the sole applicant on the patent application covering the methods and compositions described in this work and has a direct financial interest in their commercialization.

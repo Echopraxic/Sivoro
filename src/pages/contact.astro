@@ -18,17 +18,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Contact cards -->
         <div style="display:flex; flex-direction:column; gap:1.25rem;">
           {[
-            { icon: '💼', label: 'Investor Inquiries', email: 'investors@sivoro.bio', desc: 'Pitch deck, financials, cap table, term sheets.' },
-            { icon: '🤝', label: 'Partnership &amp; Research', email: 'partners@sivoro.bio', desc: 'Beta testing, co-development, SBIR collaboration.' },
-            { icon: '📰', label: 'Media &amp; Press', email: 'press@sivoro.bio', desc: 'Press kit, interviews, speaking requests.' },
-            { icon: '💼', label: 'Careers', email: 'jobs@sivoro.bio', desc: 'Fungal geneticist, microfluidics engineer, biochemist.' },
-            { icon: '✉️', label: 'General', email: 'hello@sivoro.bio', desc: 'Everything else.' },
+            { icon: '💼', label: 'Investor Inquiries', subject: 'Investor inquiry', desc: 'Pitch deck, financials, cap table, term sheets.' },
+            { icon: '🤝', label: 'Partnership &amp; Research', subject: 'Partnership inquiry', desc: 'Academic collaboration, co-development, SBIR subawards.' },
+            { icon: '📰', label: 'Media &amp; Press', subject: 'Press inquiry', desc: 'Interviews, background, speaking requests.' },
+            { icon: '🔬', label: 'Contract &amp; Consulting Roles', subject: 'Contractor inquiry', desc: 'Fungal geneticist, protein biochemist, microfluidics engineer.' },
+            { icon: '✉️', label: 'General', subject: 'Hello', desc: 'Everything else.' },
           ].map(c => (
-            <a href={`mailto:${c.email}`} class="card" style="text-decoration:none; display:flex; gap:1rem; align-items:flex-start; cursor:pointer;">
+            <a href={`mailto:hello@sivoro.bio?subject=${encodeURIComponent(c.subject)}`} class="card" style="text-decoration:none; display:flex; gap:1rem; align-items:flex-start; cursor:pointer;">
               <span style="font-size:1.5rem; flex-shrink:0; line-height:1.3;">{c.icon}</span>
               <div>
                 <p style="font-size:0.9375rem; font-weight:600; color:#F8F9FA; margin:0 0 0.25rem;" set:html={c.label}></p>
-                <p style="font-size:0.8125rem; color:#00D4AA; margin:0 0 0.25rem;">{c.email}</p>
+                <p style="font-size:0.8125rem; color:#00D4AA; margin:0 0 0.25rem;">hello@sivoro.bio</p>
                 <p style="font-size:0.8125rem; color:#8B95A5; margin:0;">{c.desc}</p>
               </div>
             </a>
@@ -42,7 +42,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div style="display:flex; flex-direction:column; gap:1rem;">
               <div>
                 <p style="font-size:0.75rem; color:#8B95A5; margin:0 0 0.25rem; text-transform:uppercase; letter-spacing:0.08em;">Location</p>
-                <p style="color:#F8F9FA; font-size:0.9375rem; margin:0;">Ann Arbor, Michigan</p>
+                <p style="color:#F8F9FA; font-size:0.9375rem; margin:0;">New York, New York</p>
               </div>
               <div>
                 <p style="font-size:0.75rem; color:#8B95A5; margin:0 0 0.25rem; text-transform:uppercase; letter-spacing:0.08em;">Founded</p>
@@ -50,7 +50,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <div>
                 <p style="font-size:0.75rem; color:#8B95A5; margin:0 0 0.25rem; text-transform:uppercase; letter-spacing:0.08em;">Stage</p>
-                <p style="color:#F8F9FA; font-size:0.9375rem; margin:0;">Pre-seed · Raising $1.5M</p>
+                <p style="color:#F8F9FA; font-size:0.9375rem; margin:0;">Pre-seed · Raising $1.5M in Q1 2027</p>
               </div>
               <div>
                 <p style="font-size:0.75rem; color:#8B95A5; margin:0 0 0.25rem; text-transform:uppercase; letter-spacing:0.08em;">General contact</p>
@@ -60,9 +60,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <div style="padding:1.5rem; background:rgba(0,212,170,0.06); border:1px solid rgba(0,212,170,0.2); border-radius:10px;">
-            <p style="font-size:0.75rem; font-weight:600; color:#00D4AA; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.75rem;">Seed Round</p>
+            <p style="font-size:0.75rem; font-weight:600; color:#00D4AA; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.75rem;">Seed Round · Q1 2027</p>
             <p style="color:#F8F9FA; font-size:1rem; font-weight:600; margin:0 0 0.25rem;">$1.5M · Pre-money $6M</p>
-            <p style="color:#8B95A5; font-size:0.875rem; margin:0 0 1rem;">18 months to prototype + first sale</p>
+            <p style="color:#8B95A5; font-size:0.875rem; margin:0 0 1rem;">18 months to a functional prototype. Two validation gates come first.</p>
             <a href="/investors" class="btn-primary" style="padding:0.5rem 1rem; font-size:0.875rem;">View investor materials →</a>
           </div>
         </div>

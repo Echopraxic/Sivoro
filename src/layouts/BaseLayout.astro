@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title = 'Sivoro Microfluidics | Living Microfluidic Chips',
-  description = 'The first self-assembling, optogenetically controlled microfluidic platform. No cleanroom required.',
+  description = 'A self-assembling microfluidic platform built from engineered Neurospora crassa, with septal pore valves addressed by light instead of pneumatics. No cleanroom in the critical path.',
   ogImage = '/og-image.svg',
   keywords = 'microfluidics, synthetic biology, Neurospora crassa, optogenetics, lab-on-chip, organ-on-chip, fungal microfluidics',
 } = Astro.props;
@@ -48,7 +48,6 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@sivoromicro" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
@@ -72,11 +71,11 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
         "name": "Sivoro Microfluidics",
         "url": "https://sivoro.bio",
         "logo": "https://sivoro.bio/favicon.svg",
-        "description": "Developer of the first self-assembling, optogenetically controlled microfluidic platform using engineered Neurospora crassa fungi.",
+        "description": "Developer of a self-assembling, optogenetically controlled microfluidic platform using engineered Neurospora crassa fungi. Pre-validation; two biophysical gates remain. Seed round planned Q1 2027.",
         "foundingDate": "2026",
         "foundingLocation": {
           "@type": "Place",
-          "name": "Ann Arbor, Michigan"
+          "name": "New York, New York"
         },
         "founder": {
           "@type": "Person",
@@ -102,11 +101,66 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
   </head>
 
   <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
     <Navbar />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
+
+    <!-- Global tabs: ARIA wiring + arrow-key navigation for every [role=tablist] -->
+    <script>
+      document.querySelectorAll<HTMLElement>('[role="tablist"]').forEach((list, li) => {
+        const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+        tabs.forEach((tab, i) => {
+          const key = tab.dataset.tab;
+          const panel = key ? document.getElementById('panel-' + key) : null;
+          tab.id ||= `tab-${li}-${i}`;
+          if (panel) {
+            tab.setAttribute('aria-controls', panel.id);
+            panel.setAttribute('aria-labelledby', tab.id);
+            panel.setAttribute('tabindex', '0');
+          }
+        });
+        const sync = () => tabs.forEach(t => t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1);
+        sync();
+        new MutationObserver(sync).observe(list, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+        list.addEventListener('keydown', (e) => {
+          const cur = tabs.indexOf(document.activeElement as HTMLButtonElement);
+          if (cur < 0) return;
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (cur + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (cur - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next < 0) return;
+          e.preventDefault();
+          tabs[next].focus();
+          tabs[next].click();
+        });
+      });
+    </script>
+
+    <!-- Keyboard access to horizontally scrolling regions (tables, wide figures) -->
+    <script>
+      const markScrollable = () => {
+        let n = 0;
+        document.querySelectorAll<HTMLElement>('div, figure').forEach((el) => {
+          const ox = getComputedStyle(el).overflowX;
+          if (ox !== 'auto' && ox !== 'scroll') return;
+          if (el.scrollWidth > el.clientWidth + 1) {
+            n += 1;
+            if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+            if (!el.hasAttribute('role')) el.setAttribute('role', 'region');
+            if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) {
+              el.setAttribute('aria-label', 'Scrollable content ' + n);
+            }
+          }
+        });
+      };
+      window.addEventListener('load', markScrollable);
+      window.addEventListener('resize', markScrollable);
+    </script>
 
     <!-- Global scroll-reveal observer -->
     <script>

@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Technology | Sivoro Microfluidics"
-  description="Three layers of proprietary IP: metabolically orthogonal N. crassa chassis, optogenetic septal pore valve (100× dynamic range, 450 nm), and H-tree scaffold (10×10 mm, 16 ports)."
+  description="Five patent families across three technical layers: a metabolically orthogonal N. crassa chassis, an optogenetic septal pore valve (450 nm), and an H-tree scaffold (10×10 mm, 16 ports). US provisional 64/087,071, filed June 10, 2026."
   keywords="N. crassa optogenetics, septal pore valve, LOV2 HEX1 fusion, metabolic orthogonality, microfluidic scaffold, H-tree chip, synthetic biology IP, fungal microfluidics technology"
 >
   <!-- Hero -->
@@ -12,8 +12,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <div class="reveal" style="max-width:720px;">
         <span class="section-label">Technology</span>
-        <h1 class="headline" style="font-size:clamp(2rem,4.5vw,3.75rem); margin-bottom:1rem;">Three Layers of Proprietary IP</h1>
-        <p class="subhead" style="font-size:clamp(1rem,1.5vw,1.2rem);">From metabolic chassis to optogenetic valve to physical scaffold — each independently defensible, all synergistic.</p>
+        <h1 class="headline" style="font-size:clamp(2rem,4.5vw,3.75rem); margin-bottom:1rem;">Five patent families, three technical layers</h1>
+        <p class="subhead" style="font-size:clamp(1rem,1.5vw,1.2rem);">A metabolically orthogonal chassis, an optogenetic septal pore valve, and a scaffold geometry built for hyphal growth. Covered by US provisional application 64/087,071, filed June 10, 2026.</p>
       </div>
     </div>
   </section>
@@ -45,9 +45,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p style="color:#8B95A5; line-height:1.7; margin-bottom:1.5rem; font-size:0.9375rem;">
               The carbon source screen found 24 of 78 tested sources support growth. Gene essentiality analysis flagged ~130 of 836 genes (~15.5%) as essential — the hard boundary for knockout targeting.
             </p>
-            <p style="color:#8B95A5; line-height:1.7; margin-bottom:2rem; font-size:0.9375rem;">
-              We screened <strong style="color:#F8F9FA;">10,440 double-knockout pairs</strong> from a 145-gene pool of transporter and central carbon genes, ranking each by Composite Orthogonality Score. Sixteen strains clear the chip-integration threshold (RBS ≥ 0.868) — the recommended chassis candidates, with enough residual xylose growth for robust chip colonization.
+            <p style="color:#8B95A5; line-height:1.7; margin-bottom:1.5rem; font-size:0.9375rem;">
+              We screened <strong style="color:#F8F9FA;">10,440 double-knockout pairs</strong> from a 145-gene pool of transporter and central carbon genes, ranking each by Composite Orthogonality Score. Sixteen strains clear the chip-integration threshold (RBS ≥ 0.868) — the recommended chassis candidates.
             </p>
+
+            <div style="background:rgba(245,166,35,0.06); border:1px solid rgba(245,166,35,0.2); border-radius:8px; padding:1.25rem; margin-bottom:2rem;">
+              <p style="font-size:0.9375rem; color:#F8F9FA; font-weight:600; margin:0 0 0.625rem;">Orthogonality is strong but partial, and we state it that way deliberately.</p>
+              <p style="font-size:0.875rem; color:#8B95A5; line-height:1.7; margin:0;">
+                The leading chassis blocks roughly <strong style="color:#F8F9FA;">87% of reagent uptake</strong> while sustaining xylose growth at approximately <strong style="color:#F8F9FA;">18–19% of wild-type rate</strong>. The tradeoff between blocking and fitness is a design constraint, not a defect: the chip-integration threshold is set where enough residual growth remains for robust colonization.
+              </p>
+            </div>
 
             <h3 style="font-size:1rem; font-weight:600; color:#F8F9FA; margin:0 0 1rem;">Phenotype Tiers</h3>
             <div style="overflow-x:auto; border-radius:8px; border:1px solid #1F2937;">
@@ -63,7 +70,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <tr>
                     <td><span class="badge badge-cyan">1 — Best</span></td>
                     <td class="highlight">1–16</td>
-                    <td>Best sugar blocking, ~30% WT xylose growth</td>
+                    <td>Best sugar blocking, ~18–19% WT xylose growth</td>
                   </tr>
                   <tr>
                     <td><span class="badge" style="background:rgba(245,166,35,0.1); color:#F5A623; border:1px solid rgba(245,166,35,0.3);">2 — Balanced</span></td>
@@ -127,31 +134,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                 <rect x="310" y="20" width="80" height="36" rx="6" fill="rgba(0,212,170,0.15)" stroke="#00D4AA" stroke-width="1.5"/>
                 <text x="350" y="38" text-anchor="middle" font-size="11" fill="#00D4AA" font-weight="600">Growth</text>
-                <text x="350" y="50" text-anchor="middle" font-size="9" fill="#8B95A5">~30% WT</text>
+                <text x="350" y="50" text-anchor="middle" font-size="9" fill="#8B95A5">~18–19% WT</text>
 
                 <!-- Glucose (blocked) path -->
                 <rect x="10" y="100" width="80" height="36" rx="6" fill="rgba(239,68,68,0.1)" stroke="#EF4444" stroke-width="1.5"/>
                 <text x="50" y="123" text-anchor="middle" font-size="12" fill="#EF4444" font-weight="600">Glucose</text>
 
-                <line x1="90" y1="118" x2="155" y2="118" stroke="#EF4444" stroke-width="1.5"/>
-                <text x="115" y="109" text-anchor="middle" font-size="18" fill="#EF4444">⊘</text>
-                <text x="115" y="132" text-anchor="middle" font-size="9" fill="#EF4444">KO blocked</text>
+                <line x1="90" y1="118" x2="155" y2="118" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="118" y="110" text-anchor="middle" font-size="9" fill="#EF4444">uptake substantially</text>
+                <text x="118" y="132" text-anchor="middle" font-size="9" fill="#EF4444">reduced</text>
 
-                <!-- Other blocked -->
+                <!-- Reagent metabolites -->
                 <rect x="10" y="180" width="80" height="36" rx="6" fill="rgba(139,149,165,0.1)" stroke="#4B5563" stroke-width="1"/>
-                <text x="50" y="198" text-anchor="middle" font-size="10" fill="#8B95A5">Amino acids</text>
-                <text x="50" y="210" text-anchor="middle" font-size="10" fill="#8B95A5">Organic acids</text>
-                <line x1="90" y1="198" x2="155" y2="198" stroke="#4B5563" stroke-width="1"/>
-                <text x="115" y="190" text-anchor="middle" font-size="16" fill="#4B5563">⊘</text>
-                <text x="115" y="212" text-anchor="middle" font-size="9" fill="#4B5563">Lab-safe</text>
+                <text x="50" y="194" text-anchor="middle" font-size="9" fill="#8B95A5">Reagent</text>
+                <text x="50" y="206" text-anchor="middle" font-size="9" fill="#8B95A5">metabolites</text>
+                <line x1="90" y1="198" x2="155" y2="198" stroke="#4B5563" stroke-width="1" stroke-dasharray="4 3"/>
+                <text x="118" y="190" text-anchor="middle" font-size="9" fill="#8B95A5">uptake substantially</text>
+                <text x="118" y="212" text-anchor="middle" font-size="9" fill="#8B95A5">reduced</text>
 
                 <!-- Legend -->
                 <rect x="10" y="240" width="380" height="32" rx="6" fill="#111827" stroke="#1F2937"/>
                 <circle cx="30" cy="257" r="5" fill="#00D4AA" opacity="0.5"/>
                 <text x="42" y="261" font-size="10" fill="#8B95A5">Xylose pathway active</text>
-                <line x1="170" y1="257" x2="180" y2="257" stroke="#EF4444" stroke-width="2"/>
-                <text x="150" y="253" font-size="14" fill="#EF4444">⊘</text>
-                <text x="185" y="261" font-size="10" fill="#8B95A5">Glucose/reagent metabolites blocked</text>
+                <line x1="196" y1="257" x2="212" y2="257" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="218" y="261" font-size="10" fill="#8B95A5">~87% of reagent uptake blocked</text>
               </svg>
             </div>
 
@@ -178,12 +184,167 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <!-- TAB 2: Valve -->
       <div id="panel-valve" class="tab-panel" role="tabpanel">
+        <!-- Mechanism sequence: three panels -->
+        <figure class="mech-figure">
+          <figcaption class="mech-cap-top">
+            <span style="font-size:0.75rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#00D4AA;">How the valve works</span>
+            <p style="font-size:0.875rem; color:#8B95A5; line-height:1.65; margin:0.5rem 0 0; max-width:720px;">
+              The pore array already exists in the organism. The actuator adds an anchor at the rim and a light-gated plug — nothing has to be fabricated into the channel.
+            </p>
+          </figcaption>
+
+          <svg viewBox="0 0 960 300" role="img" aria-labelledby="mech-t mech-d" style="width:100%; height:auto; display:block; margin-top:1.5rem;">
+            <title id="mech-t">Three-stage mechanism of the optogenetic septal pore valve</title>
+            <desc id="mech-d">Stage one: a hypha is partitioned by septa, each with a central pore about 150 nanometres across. Stage two: in the dark, the SPA1-ePDZ anchor sits constitutively at the pore rim while the LOV2-Jα-HEX1 plug protein floats free in the cytoplasm, so the pore stays open. Stage three: blue light at 450 nanometres undocks the Jα helix, exposing a binding motif that is captured by the anchor, recruiting HEX1 to oligomerize into a plug that occludes the pore.</desc>
+
+            <defs>
+              <path id="mhex" d="M0,-4.6 L4,-2.3 L4,2.3 L0,4.6 L-4,2.3 L-4,-2.3 Z"/>
+              <linearGradient id="mcyto" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#141F31"/>
+                <stop offset="1" stop-color="#0E1826"/>
+              </linearGradient>
+              <radialGradient id="mglow" cx="0.5" cy="0" r="1.1">
+                <stop offset="0" stop-color="#2B7FFF" stop-opacity="0.32"/>
+                <stop offset="1" stop-color="#2B7FFF" stop-opacity="0"/>
+              </radialGradient>
+              <marker id="mflow" markerWidth="7" markerHeight="7" refX="6" refY="2.5" orient="auto">
+                <path d="M0,0 L0,5 L6.5,2.5 z" fill="#00D4AA"/>
+              </marker>
+            </defs>
+
+            <!-- ══ PANEL 1 — the native pore array ══ -->
+            <g transform="translate(0,0)">
+              <text x="0" y="14" font-size="11" font-weight="700" fill="#F8F9FA" letter-spacing="0.6">1 · THE ARRAY ALREADY EXISTS</text>
+
+              <rect x="0" y="86" width="296" height="92" fill="url(#mcyto)"/>
+              <line x1="0" y1="86" x2="296" y2="86" stroke="#2E4057" stroke-width="3"/>
+              <line x1="0" y1="178" x2="296" y2="178" stroke="#2E4057" stroke-width="3"/>
+
+              <!-- three septa, each with a central pore -->
+              <g fill="#2E4057">
+                <rect x="72" y="86" width="7" height="30"/><rect x="72" y="148" width="7" height="30"/>
+                <rect x="158" y="86" width="7" height="30"/><rect x="158" y="148" width="7" height="30"/>
+                <rect x="244" y="86" width="7" height="30"/><rect x="244" y="148" width="7" height="30"/>
+              </g>
+
+              <line x1="12" y1="132" x2="286" y2="132" stroke="#00D4AA" stroke-width="1.6" opacity="0.5" stroke-dasharray="5 4"/>
+
+              <text x="0" y="206" font-size="10.5" fill="#8B95A5">Hyphae are partitioned by septa. Each carries a</text>
+              <text x="0" y="221" font-size="10.5" fill="#8B95A5">central pore ~150 nm across, natively gated by</text>
+              <text x="0" y="236" font-size="10.5" fill="#8B95A5">Woronin bodies built from HEX1.</text>
+              <text x="0" y="262" font-size="10" fill="#8B95A5" font-style="italic">A dense valve array — just not addressable.</text>
+            </g>
+
+            <!-- ══ PANEL 2 — dark state ══ -->
+            <g transform="translate(332,0)">
+              <text x="0" y="14" font-size="11" font-weight="700" fill="#F8F9FA" letter-spacing="0.6">2 · DARK — ANCHOR SET, PORE OPEN</text>
+
+              <rect x="0" y="86" width="296" height="92" fill="url(#mcyto)"/>
+              <line x1="0" y1="86" x2="296" y2="86" stroke="#2E4057" stroke-width="3"/>
+              <line x1="0" y1="178" x2="296" y2="178" stroke="#2E4057" stroke-width="3"/>
+
+              <rect x="144" y="86" width="8" height="30" fill="#2E4057"/>
+              <rect x="144" y="148" width="8" height="30" fill="#2E4057"/>
+
+              <!-- CompB: SPA1-ePDZ anchored at the rim -->
+              <circle cx="139" cy="120" r="4.2" fill="#2B7FFF"/>
+              <circle cx="139" cy="144" r="4.2" fill="#2B7FFF"/>
+              <circle cx="157" cy="120" r="4.2" fill="#2B7FFF"/>
+              <circle cx="157" cy="144" r="4.2" fill="#2B7FFF"/>
+
+              <!-- CompA free, Jα docked -->
+              <g fill="#00D4AA" opacity="0.5">
+                <use href="#mhex" transform="translate(44,104)"/>
+                <use href="#mhex" transform="translate(84,162)"/>
+                <use href="#mhex" transform="translate(206,100)"/>
+                <use href="#mhex" transform="translate(252,160)"/>
+              </g>
+
+              <line x1="22" y1="132" x2="126" y2="132" stroke="#00D4AA" stroke-width="2" marker-end="url(#mflow)" opacity="0.9"/>
+              <line x1="170" y1="132" x2="276" y2="132" stroke="#00D4AA" stroke-width="2" marker-end="url(#mflow)" opacity="0.9"/>
+
+              <g font-size="9.5">
+                <circle cx="4" cy="60" r="4" fill="#2B7FFF"/>
+                <text x="14" y="63.5" fill="#8B95A5">CompB — SPA1-ePDZ, constitutive at the rim</text>
+                <use href="#mhex" transform="translate(4,76)" fill="#00D4AA" opacity="0.5"/>
+                <text x="14" y="79.5" fill="#8B95A5">CompA_v3 — LOV2-Jα-HEX1, free, Jα docked</text>
+              </g>
+
+              <text x="0" y="206" font-size="10.5" fill="#8B95A5">With Jα docked against LOV2, the binding motif is</text>
+              <text x="0" y="221" font-size="10.5" fill="#8B95A5">hidden. The plug protein stays cytoplasmic and</text>
+              <text x="0" y="236" font-size="10.5" fill="#8B95A5">cytoplasm moves freely between compartments.</text>
+              <text x="0" y="262" font-size="10" fill="#8B95A5" font-style="italic">No light means no plug — fail-safe open.</text>
+            </g>
+
+            <!-- ══ PANEL 3 — lit state ══ -->
+            <g transform="translate(664,0)">
+              <text x="0" y="14" font-size="11" font-weight="700" fill="#5B9FFF" letter-spacing="0.6">3 · 450 nm — RECRUITED, OCCLUDED</text>
+
+              <rect x="0" y="26" width="296" height="80" fill="url(#mglow)"/>
+
+              <!-- incident light -->
+              <g stroke="#2B7FFF" stroke-width="1.5" opacity="0.7">
+                <line x1="104" y1="44" x2="134" y2="78"/>
+                <line x1="148" y1="42" x2="150" y2="78"/>
+                <line x1="196" y1="44" x2="166" y2="78"/>
+              </g>
+              <text x="202" y="52" font-size="9.5" fill="#5B9FFF">450 nm</text>
+
+              <rect x="0" y="86" width="296" height="92" fill="url(#mcyto)"/>
+              <line x1="0" y1="86" x2="296" y2="86" stroke="#2E4057" stroke-width="3"/>
+              <line x1="0" y1="178" x2="296" y2="178" stroke="#2E4057" stroke-width="3"/>
+
+              <rect x="144" y="86" width="8" height="30" fill="#2E4057"/>
+              <rect x="144" y="148" width="8" height="30" fill="#2E4057"/>
+
+              <circle cx="139" cy="120" r="4.2" fill="#2B7FFF"/>
+              <circle cx="139" cy="144" r="4.2" fill="#2B7FFF"/>
+              <circle cx="157" cy="120" r="4.2" fill="#2B7FFF"/>
+              <circle cx="157" cy="144" r="4.2" fill="#2B7FFF"/>
+
+              <!-- HEX1 oligomerized into a plug -->
+              <g fill="#00D4AA">
+                <use href="#mhex" transform="translate(140,120)"/>
+                <use href="#mhex" transform="translate(148,127)"/>
+                <use href="#mhex" transform="translate(140,134)"/>
+                <use href="#mhex" transform="translate(148,141)"/>
+                <use href="#mhex" transform="translate(140,148)"/>
+                <use href="#mhex" transform="translate(156,134)"/>
+                <use href="#mhex" transform="translate(132,127)"/>
+                <use href="#mhex" transform="translate(132,141)"/>
+              </g>
+
+              <!-- recruitment arrow -->
+              <path d="M96,104 Q118,112 130,122" stroke="#00D4AA" stroke-width="1.6" fill="none" marker-end="url(#mflow)" opacity="0.8"/>
+              <use href="#mhex" transform="translate(88,100)" fill="#00D4AA" opacity="0.55"/>
+
+              <!-- flow stopped -->
+              <line x1="22" y1="132" x2="112" y2="132" stroke="#00D4AA" stroke-width="2" marker-end="url(#mflow)" opacity="0.5"/>
+              <line x1="120" y1="112" x2="120" y2="154" stroke="#EF4444" stroke-width="2.5"/>
+
+              <text x="0" y="206" font-size="10.5" fill="#8B95A5">Light undocks Jα and exposes the motif. The anchor</text>
+              <text x="0" y="221" font-size="10.5" fill="#8B95A5">captures it, and HEX1 oligomerizes at the anchored</text>
+              <text x="0" y="236" font-size="10.5" fill="#8B95A5">site into a plug that occludes the pore.</text>
+              <text x="0" y="262" font-size="10" fill="#8B95A5" font-style="italic">Thermal reversion reopens it with no input.</text>
+            </g>
+          </svg>
+
+          <figcaption style="margin-top:1.5rem; padding:1rem 1.25rem; background:rgba(245,166,35,0.06); border:1px solid rgba(245,166,35,0.22); border-radius:8px;">
+            <p style="font-size:0.8125rem; color:#8B95A5; line-height:1.7; margin:0;">
+              <strong style="color:#F5A623;">This diagram shows the intended mechanism, not a measured result.</strong> Stage 1 is established <em>N. crassa</em> biology. Stages 2 and 3 are the behavior our constructs are designed to produce; whether they do is precisely what Gates 1 and 2 determine.
+            </p>
+          </figcaption>
+        </figure>
+
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; padding-bottom:3rem;">
           <div>
             <p style="font-size:0.75rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#00D4AA; margin:0 0 0.75rem;">Layer 2 — Valve</p>
             <h2 class="headline-sm">Optogenetic Septal Pore Valve</h2>
             <p style="color:#8B95A5; line-height:1.7; margin-bottom:1.5rem; font-size:0.9375rem;">
-              Blue light (450 nm) triggers pore closure. <strong style="color:#F8F9FA;">100× dynamic range</strong> between dark and lit states. Fail-safe open logic — no light means no plug, flow is unrestricted.
+              Hyphae of <em>N. crassa</em> are partitioned by septa, each perforated by a central pore roughly 150 nm across, natively gated by Woronin bodies built from the self-assembling protein HEX1. The organism has already fabricated a dense valve array — it is simply not addressable.
+            </p>
+            <p style="color:#8B95A5; line-height:1.7; margin-bottom:1.5rem; font-size:0.9375rem;">
+              Our two-component actuator makes it addressable. CompA_v3 fuses the <em>Avena sativa</em> LOV2 photosensor, through its Jα helix, to HEX1. CompB anchors an ePDZ domain at the pore via SPA1. Blue light at 450 nm undocks Jα, exposes the binding motif, and drives recruitment and oligomerization at the anchored site. Removing light reverses it — fail-safe open logic, since no light means no plug.
             </p>
 
             <div class="card" style="margin-bottom:1.25rem;">
@@ -206,9 +367,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </p>
             </div>
 
-            <div style="background:rgba(0,212,170,0.06); border:1px solid rgba(0,212,170,0.2); border-radius:8px; padding:1rem;">
+            <div style="background:rgba(0,212,170,0.06); border:1px solid rgba(0,212,170,0.2); border-radius:8px; padding:1rem; margin-bottom:1.25rem;">
               <p style="font-size:0.8125rem; color:#F8F9FA; margin:0; line-height:1.6;">
                 <strong>Thermal reversion:</strong> LOV2 dark recovery (seconds–minutes) automatically reopens the valve without any input signal. True fail-safe open behavior.
+              </p>
+            </div>
+
+            <div style="background:rgba(245,166,35,0.06); border:1px solid rgba(245,166,35,0.25); border-radius:8px; padding:1.25rem;">
+              <p style="font-size:0.9375rem; color:#F8F9FA; font-weight:600; margin:0 0 0.625rem;">What is established and what is not</p>
+              <p style="font-size:0.875rem; color:#8B95A5; line-height:1.7; margin:0 0 0.75rem;">
+                Both constructs are designed, codon-optimized, and modeled. Per-domain structure confidence is high (pLDDT <strong style="color:#F8F9FA;">91</strong> for LOV2, <strong style="color:#F8F9FA;">88</strong> for HEX1).
+              </p>
+              <p style="font-size:0.875rem; color:#8B95A5; line-height:1.7; margin:0;">
+                Interface confidence is not. Our construct presents the binding motif through an internal linker rather than at a free C-terminus, departing from canonical PDZ geometry, and multimer prediction of the lit-state complex returned an inconclusive <strong style="color:#F8F9FA;">ipTM of 0.18</strong>. Two measurements resolve this — SEC-MALS and BLI — and they are the next work we do.
               </p>
             </div>
           </div>
@@ -224,10 +395,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
 
               <div id="valve-display" style="position:relative; height:220px; overflow:hidden; border-radius:8px; background:#0B0F19; border:1px solid #1F2937;">
-                <canvas id="valve-canvas" style="position:absolute; inset:0; width:100%; height:100%;"></canvas>
+                <canvas id="valve-canvas" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%;"></canvas>
 
                 <div style="position:absolute; top:1rem; left:50%; transform:translateX(-50%); text-align:center;">
-                  <span id="valve-state-label" style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.25rem 0.75rem; border-radius:4px; background:rgba(0,212,170,0.15); color:#00D4AA;">
+                  <span id="valve-state-label" role="status" aria-live="polite" style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.25rem 0.75rem; border-radius:4px; background:rgba(0,212,170,0.15); color:#00D4AA;">
                     DARK — Flow OPEN
                   </span>
                 </div>
@@ -235,8 +406,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.25rem;">
                 <div style="text-align:center; padding:0.75rem; background:#0B0F19; border-radius:8px; border:1px solid #1F2937;">
-                  <p style="font-size:1.25rem; font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display);">100×</p>
-                  <p style="font-size:0.75rem; color:#8B95A5; margin:0.25rem 0 0;">Dynamic range</p>
+                  <p style="font-size:1.25rem; font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display);">≥10×</p>
+                  <p style="font-size:0.75rem; color:#8B95A5; margin:0.25rem 0 0;">Dark/lit contrast — Gate 2 criterion</p>
                 </div>
                 <div style="text-align:center; padding:0.75rem; background:#0B0F19; border-radius:8px; border:1px solid #1F2937;">
                   <p style="font-size:1.25rem; font-weight:700; color:#2B7FFF; margin:0; font-family:var(--font-display);">450 nm</p>
@@ -349,10 +520,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <!-- Chip explorer -->
           <div>
             <div class="chip-explorer" style="height:420px;" id="chip-explorer">
-              <canvas id="chip-canvas" style="position:absolute; inset:0; width:100%; height:100%; cursor:grab;"></canvas>
+              <canvas id="chip-canvas" role="img" aria-label="Interactive H-tree chip scaffold. Drag to pan, scroll to zoom." style="position:absolute; inset:0; width:100%; height:100%; cursor:grab;"></canvas>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem;">
-              <p style="font-size:0.75rem; color:#8B95A5; margin:0;">H-Tree scaffold — 10×10 mm, 4 levels, 16 ports · channel width 13–20 µm</p>
+              <p style="font-size:0.75rem; color:#8B95A5; margin:0;">H-Tree scaffold — 10×10 mm, 4 levels, 16 ports · channel width 13–20 µm, set against measured <em>N. crassa</em> hyphal geometry rather than adapted from PDMS conventions</p>
               <button id="chip-reset" style="font-size:0.75rem; color:#00D4AA; background:none; border:none; cursor:pointer; padding:0.25rem 0.5rem;">Reset view</button>
             </div>
 
@@ -385,7 +556,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <div class="reveal" style="text-align:center; margin-bottom:2.5rem;">
         <span class="section-label">Intellectual Property</span>
-        <h2 class="headline">Five patent families — provisional ready to file</h2>
+        <h2 class="headline">Five patent families — US provisional 64/087,071, filed June 10, 2026</h2>
+        <p class="subhead" style="max-width:620px; margin:1rem auto 0;">Michael McKenna is sole applicant. The application is owned outright, with no institutional encumbrance.</p>
       </div>
       <div class="reveal" style="overflow-x:auto; border-radius:12px; border:1px solid #1F2937;">
         <table class="data-table" style="min-width:580px;">
@@ -434,6 +606,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .mech-figure {
+    margin: 0 0 3rem;
+    padding: 1.75rem;
+    background: #111827;
+    border: 1px solid #1F2937;
+    border-radius: 12px;
+  }
+  .mech-cap-top { margin: 0; }
+
+  /* Below ~860px the three panels' labels get too small to read,
+     so scroll horizontally at a readable minimum width instead. */
+  @media (max-width: 860px) {
+    .mech-figure > svg {
+      min-width: 820px;
+    }
+    .mech-figure {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 1.25rem;
+    }
+    .mech-figure > figcaption,
+    .mech-figure > .mech-cap-top {
+      min-width: 0;
+    }
+  }
+</style>
 
 <script>
 // ─── Tab switching ────────────────────────────────────────────────
