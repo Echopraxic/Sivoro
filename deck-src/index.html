@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivoro Pitch Deck</title>
+<meta name="description" content="Sivoro Microfluidics seed round deck: a self-assembling microfluidic platform built from engineered Neurospora crassa with light-addressed septal pore valves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<!-- ══════════════ 1 · TITLE ══════════════ -->
+<section class="slide" style="justify-content:center;">
+  <svg viewBox="0 0 1440 810" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;" aria-hidden="true">
+    <defs>
+      <radialGradient id="t-glow" cx="0.68" cy="0.42" r="0.6">
+        <stop offset="0" stop-color="#00D4AA" stop-opacity="0.13"/>
+        <stop offset="1" stop-color="#00D4AA" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="810" fill="url(#t-glow)"/>
+    <!-- hyphal filaments -->
+    <g stroke="#00D4AA" fill="none" opacity="0.26">
+      <path d="M1040,180 C1120,230 1140,300 1230,330" stroke-width="1.4"/>
+      <path d="M1230,330 C1300,352 1330,404 1404,420" stroke-width="1.2"/>
+      <path d="M1230,330 C1272,388 1262,456 1300,520" stroke-width="1.2"/>
+      <path d="M1040,180 C1080,254 1056,318 1086,392" stroke-width="1.2"/>
+      <path d="M1086,392 C1120,452 1104,520 1150,572" stroke-width="1"/>
+      <path d="M1086,392 C1030,436 1006,492 1016,566" stroke-width="1"/>
+      <path d="M940,560 C1000,590 1040,572 1086,392" stroke-width="0.9" opacity="0.6"/>
+    </g>
+    <g fill="#00D4AA">
+      <circle cx="1230" cy="330" r="4.5" opacity="0.8"/>
+      <circle cx="1086" cy="392" r="4" opacity="0.7"/>
+      <circle cx="1040" cy="180" r="3.4" opacity="0.6"/>
+      <circle cx="1300" cy="520" r="3.2" opacity="0.5"/>
+      <circle cx="1150" cy="572" r="2.8" opacity="0.45"/>
+      <circle cx="1404" cy="420" r="2.6" opacity="0.4"/>
+      <circle cx="1016" cy="566" r="2.4" opacity="0.35"/>
+    </g>
+  </svg>
+
+  <div style="position:relative; max-width:830px;">
+    <p class="eyebrow" style="letter-spacing:0.4em;">Sivoro Microfluidics</p>
+    <h1 class="title">Living channels.<br><span class="cyan">Programmable flow.</span></h1>
+    <p class="lead" style="max-width:700px;">
+      A self-assembling microfluidic platform built from engineered <em>Neurospora crassa</em>,
+      with septal pore valves addressed by light instead of pneumatics.
+      No cleanroom in the critical path.
+    </p>
+
+    <div style="display:flex; gap:48px; margin-top:52px; align-items:flex-end;">
+      <div>
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase;">Seed Round</p>
+        <p style="font-family:var(--font-display); font-size:34px; font-weight:700; color:var(--white); margin-top:6px;">$1.5M</p>
+      </div>
+      <div style="width:1px; height:46px; background:var(--border);"></div>
+      <div>
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase;">Timing</p>
+        <p style="font-family:var(--font-display); font-size:34px; font-weight:700; color:var(--cyan); margin-top:6px;">Q1 2027</p>
+      </div>
+      <div style="width:1px; height:46px; background:var(--border);"></div>
+      <div>
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase;">Pre-money</p>
+        <p style="font-family:var(--font-display); font-size:34px; font-weight:700; color:var(--white); margin-top:6px;">$6M</p>
+      </div>
+    </div>
+
+    <p class="micro" style="margin-top:42px;">
+      US provisional application 64/087,071 · filed June 10, 2026 · New York, New York
+    </p>
+  </div>
+  <div class="wordmark">SIVORO</div>
+  <div class="stamp">November 2026</div>
+</section>
+
+<!-- ══════════════ 2 · THE PROBLEM ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">The Problem</p>
+  <h2 class="headline">Microfluidics is stuck in the cleanroom</h2>
+
+  <div class="row fill" style="gap:52px;">
+    <div class="col" style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card" style="padding:22px 24px;">
+        <div style="display:flex; gap:18px; align-items:flex-start;">
+          <span style="font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--cyan); min-width:34px;">01</span>
+          <div>
+            <h3>2–4 weeks per chip, $5k–20k per mask</h3>
+            <p class="body">PDMS fabrication requires a cleanroom. Each design change means a new photomask — slow iteration, high cost, high barrier to entry.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:22px 24px;">
+        <div style="display:flex; gap:18px; align-items:flex-start;">
+          <span style="font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--cyan); min-width:34px;">02</span>
+          <div>
+            <h3>Passive channels — no programmability</h3>
+            <p class="body">Active valves require complex external pneumatic systems. No built-in actuation, and no design reusability across projects.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:22px 24px;">
+        <div style="display:flex; gap:18px; align-items:flex-start;">
+          <span style="font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--cyan); min-width:34px;">03</span>
+          <div>
+            <h3>Single-use waste — clogging kills the chip</h3>
+            <p class="body">Channel fouling is terminal. Each clog means discarding the device and restarting fabrication from scratch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="max-width:420px; display:flex; flex-direction:column; justify-content:center; gap:34px;">
+      <div>
+        <p class="micro" style="letter-spacing:0.16em; text-transform:uppercase; color:var(--amber);">Market Opportunity</p>
+        <p style="font-family:var(--font-display); font-size:76px; font-weight:700; color:var(--amber); line-height:1; margin:12px 0 14px;">$25B</p>
+        <p class="body">Microfluidics market by 2028 — growth limited by fabrication bottlenecks and passive chip designs.</p>
+        <p class="micro" style="margin-top:10px;">Internal estimate; see market sizing note on the roadmap slide.</p>
+      </div>
+      <div class="note-cyan">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:8px;">The Core Bottleneck</p>
+        <p style="font-size:17px; color:var(--white); line-height:1.5;">Every experiment starts with a cleanroom. Biology moved on — microfluidics hasn't.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">02</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 3 · THE SOLUTION ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">The Solution</p>
+  <h2 class="headline">One fungus. One week. <span class="cyan">Zero cleanroom.</span></h2>
+
+  <div class="row fill" style="gap:48px;">
+    <div class="col">
+      <table class="data">
+        <thead>
+          <tr><th style="width:26%;">Feature</th><th style="width:37%; color:var(--cyan);">Sivoro Living Chip</th><th style="width:37%;">Conventional PDMS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Fabrication</td><td class="col-sivoro hl">Organism grows the channels</td><td>Photolithography (cleanroom)</td></tr>
+          <tr><td class="key">Valves</td><td class="col-sivoro hl">Light-addressed, 450 nm, intrinsic</td><td>Pneumatic, external control lines</td></tr>
+          <tr><td class="key">Valve density</td><td class="col-sivoro hl">Set by projection optics</td><td>Set by control-line routing</td></tr>
+          <tr><td class="key">Iteration</td><td class="col-sivoro hl">Days (transform strain)</td><td>Weeks (redesign mask)</td></tr>
+          <tr><td class="key">Channel recovery</td><td class="col-sivoro hl">Hyphal turnover (target behavior)</td><td>Terminal (chip disposal)</td></tr>
+        </tbody>
+      </table>
+      <p class="micro" style="margin-top:16px;">Valve density and channel recovery are design targets of the architecture, not yet measured in a device.</p>
+    </div>
+
+    <div class="col" style="max-width:470px;">
+      <div class="card" style="padding:22px 24px;">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:14px;">H-Tree Scaffold</p>
+        <svg viewBox="0 0 400 230" style="width:100%; display:block;" aria-hidden="true">
+          <rect x="4" y="4" width="392" height="222" rx="8" fill="#0B0F19" stroke="#1F2937"/>
+          <g stroke="#00D4AA" stroke-width="2.4" fill="none" opacity="0.92" stroke-linecap="round">
+            <line x1="200" y1="115" x2="200" y2="62"/><line x1="200" y1="115" x2="200" y2="168"/>
+            <line x1="110" y1="62" x2="290" y2="62"/><line x1="110" y1="168" x2="290" y2="168"/>
+          </g>
+          <g stroke="#00D4AA" stroke-width="1.8" fill="none" opacity="0.72" stroke-linecap="round">
+            <line x1="110" y1="34" x2="110" y2="90"/><line x1="290" y1="34" x2="290" y2="90"/>
+            <line x1="110" y1="140" x2="110" y2="196"/><line x1="290" y1="140" x2="290" y2="196"/>
+            <line x1="62" y1="34" x2="158" y2="34"/><line x1="242" y1="34" x2="338" y2="34"/>
+            <line x1="62" y1="196" x2="158" y2="196"/><line x1="242" y1="196" x2="338" y2="196"/>
+            <line x1="62" y1="140" x2="158" y2="140"/><line x1="242" y1="140" x2="338" y2="140"/>
+            <line x1="62" y1="90" x2="158" y2="90"/><line x1="242" y1="90" x2="338" y2="90"/>
+          </g>
+          <g fill="#2B7FFF">
+            <circle cx="62" cy="34" r="4"/><circle cx="158" cy="34" r="4"/><circle cx="242" cy="34" r="4"/><circle cx="338" cy="34" r="4"/>
+            <circle cx="62" cy="90" r="4"/><circle cx="158" cy="90" r="4"/><circle cx="242" cy="90" r="4"/><circle cx="338" cy="90" r="4"/>
+            <circle cx="62" cy="140" r="4"/><circle cx="158" cy="140" r="4"/><circle cx="242" cy="140" r="4"/><circle cx="338" cy="140" r="4"/>
+            <circle cx="62" cy="196" r="4"/><circle cx="158" cy="196" r="4"/><circle cx="242" cy="196" r="4"/><circle cx="338" cy="196" r="4"/>
+          </g>
+          <circle cx="200" cy="115" r="12" fill="rgba(245,166,35,0.18)" stroke="#F5A623" stroke-width="1.6"/>
+          <text x="200" y="119" text-anchor="middle" font-size="9" fill="#F5A623" font-weight="700">CHOW</text>
+        </svg>
+        <p class="small" style="margin-top:14px;">
+          10×10 mm · 4 levels · 16 reagent ports + central chow reservoir. Channel width 13–20 µm,
+          set against measured <em>N. crassa</em> hyphal geometry rather than adapted from PDMS conventions.
+        </p>
+        <p class="micro" style="margin-top:8px;">Equal path length from every port to the centre gives simultaneous, pressure-balanced delivery.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">03</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 4 · TECHNOLOGY ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Technology</p>
+  <h2 class="headline">Five patent families, three technical layers</h2>
+
+  <div class="grid-3 fill" style="align-items:stretch;">
+    <div class="card card-accent" style="display:flex; flex-direction:column;">
+      <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan);">Layer 1 — Chassis</p>
+      <h3 style="font-size:20px; margin:10px 0 12px;">Metabolically Orthogonal <em>N. crassa</em></h3>
+      <p class="body">
+        Engineered to run on xylose while uptake of reagent sugars and metabolites is substantially
+        reduced. Six-gene knockout selected <em>in silico</em> from 10,440 pairwise combinations
+        across a 145-gene pool.
+      </p>
+      <div class="note" style="margin-top:14px; padding:13px 15px;">
+        <p class="small" style="color:var(--white);"><strong>Partial by design.</strong></p>
+        <p class="micro" style="margin-top:5px;">~87% of reagent uptake blocked, xylose growth sustained at ~18–19% of wild-type rate. The tradeoff is a design constraint, not a defect.</p>
+      </div>
+      <div style="margin-top:auto; padding-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-high">Composition of matter</span>
+        <span class="badge badge-high">Screening method</span>
+      </div>
+    </div>
+
+    <div class="card card-accent" style="display:flex; flex-direction:column;">
+      <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan);">Layer 2 — Valve</p>
+      <h3 style="font-size:20px; margin:10px 0 12px;">Optogenetic Septal Pore Valve</h3>
+      <p class="body">
+        Hyphae are partitioned by septa, each perforated by a central pore roughly 150 nm across.
+        The organism has already fabricated a dense valve array — it is simply not addressable.
+      </p>
+      <p class="body" style="margin-top:10px;">
+        CompA_v3 (LOV2-Jα-HEX1) plus a SPA1-ePDZ anchor make it addressable at 450 nm.
+        Removing light reverses it.
+      </p>
+      <div class="note" style="margin-top:14px; padding:13px 15px;">
+        <p class="small" style="color:var(--white);"><strong>The open question.</strong></p>
+        <p class="micro" style="margin-top:5px;">Per-domain confidence is high (pLDDT 91 / 88). Interface confidence is not: lit-state multimer prediction returned an inconclusive ipTM of 0.18.</p>
+      </div>
+      <div style="margin-top:auto; padding-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-high">Optogenetic construct</span>
+        <span class="badge badge-high">Flow control method</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:2px solid var(--amber); display:flex; flex-direction:column;">
+      <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--amber);">Layer 3 — Scaffold</p>
+      <h3 style="font-size:20px; margin:10px 0 12px;">H-Tree Scaffold &amp; Integration</h3>
+      <p class="body">
+        Parametric design (10×10 mm, 16 ports, 4 levels). Compatible with standard SU-8/PDMS
+        or direct printing.
+      </p>
+      <p class="body" style="margin-top:10px;">
+        Channel dimensions engineered for 2–8 hyphae (13–20 µm width, 15 µm depth), set against
+        measured hyphal geometry rather than adapted from PDMS conventions.
+      </p>
+      <div class="note-cyan" style="margin-top:14px; padding:13px 15px;">
+        <p class="micro">A fabrication-ready DXF exists for the current geometry.</p>
+      </div>
+      <div style="margin-top:auto; padding-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-med">Fungal-specific geometry</span>
+        <span class="badge badge-med">Co-culture methods</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">04</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 5 · HOW THE VALVE WORKS (NEW) ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Mechanism</p>
+  <h2 class="headline">How the valve works</h2>
+
+  <div class="fill" style="display:flex; align-items:center;">
+  <svg viewBox="0 0 1280 330" style="width:100%; display:block;" aria-hidden="true">
+    <defs>
+      <path id="d-hex" d="M0,-5.4 L4.7,-2.7 L4.7,2.7 L0,5.4 L-4.7,2.7 L-4.7,-2.7 Z"/>
+      <linearGradient id="d-cyto" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#141F31"/><stop offset="1" stop-color="#0E1826"/>
+      </linearGradient>
+      <radialGradient id="d-glow" cx="0.5" cy="0" r="1.1">
+        <stop offset="0" stop-color="#2B7FFF" stop-opacity="0.34"/><stop offset="1" stop-color="#2B7FFF" stop-opacity="0"/>
+      </radialGradient>
+      <marker id="d-flow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7.5,3 z" fill="#00D4AA"/>
+      </marker>
+    </defs>
+
+    <!-- PANEL 1 -->
+    <g transform="translate(0,0)">
+      <text x="0" y="16" font-size="13" font-weight="700" fill="#F8F9FA" letter-spacing="0.6">1 · THE ARRAY ALREADY EXISTS</text>
+      <rect x="0" y="92" width="390" height="104" fill="url(#d-cyto)"/>
+      <line x1="0" y1="92" x2="390" y2="92" stroke="#2E4057" stroke-width="3.4"/>
+      <line x1="0" y1="196" x2="390" y2="196" stroke="#2E4057" stroke-width="3.4"/>
+      <g fill="#2E4057">
+        <rect x="95" y="92" width="8" height="34"/><rect x="95" y="162" width="8" height="34"/>
+        <rect x="208" y="92" width="8" height="34"/><rect x="208" y="162" width="8" height="34"/>
+        <rect x="321" y="92" width="8" height="34"/><rect x="321" y="162" width="8" height="34"/>
+      </g>
+      <line x1="14" y1="144" x2="378" y2="144" stroke="#00D4AA" stroke-width="1.8" opacity="0.5" stroke-dasharray="6 5"/>
+      <text x="0" y="232" font-size="13" fill="#8B95A5">Hyphae are partitioned by septa. Each carries a central</text>
+      <text x="0" y="251" font-size="13" fill="#8B95A5">pore ~150 nm across, natively gated by Woronin bodies</text>
+      <text x="0" y="270" font-size="13" fill="#8B95A5">built from the self-assembling protein HEX1.</text>
+      <text x="0" y="298" font-size="12" fill="#6B7280" font-style="italic">A dense valve array — just not addressable.</text>
+    </g>
+
+    <!-- PANEL 2 -->
+    <g transform="translate(445,0)">
+      <text x="0" y="16" font-size="13" font-weight="700" fill="#F8F9FA" letter-spacing="0.6">2 · DARK — ANCHOR SET, PORE OPEN</text>
+      <rect x="0" y="92" width="390" height="104" fill="url(#d-cyto)"/>
+      <line x1="0" y1="92" x2="390" y2="92" stroke="#2E4057" stroke-width="3.4"/>
+      <line x1="0" y1="196" x2="390" y2="196" stroke="#2E4057" stroke-width="3.4"/>
+      <rect x="190" y="92" width="9" height="34" fill="#2E4057"/>
+      <rect x="190" y="162" width="9" height="34" fill="#2E4057"/>
+      <g fill="#2B7FFF">
+        <circle cx="184" cy="132" r="4.6"/><circle cx="184" cy="156" r="4.6"/>
+        <circle cx="205" cy="132" r="4.6"/><circle cx="205" cy="156" r="4.6"/>
+      </g>
+      <g fill="#00D4AA" opacity="0.5">
+        <use href="#d-hex" transform="translate(58,112)"/><use href="#d-hex" transform="translate(110,178)"/>
+        <use href="#d-hex" transform="translate(272,108)"/><use href="#d-hex" transform="translate(332,176)"/>
+      </g>
+      <line x1="28" y1="144" x2="166" y2="144" stroke="#00D4AA" stroke-width="2.2" marker-end="url(#d-flow)" opacity="0.9"/>
+      <line x1="224" y1="144" x2="364" y2="144" stroke="#00D4AA" stroke-width="2.2" marker-end="url(#d-flow)" opacity="0.9"/>
+      <g font-size="12">
+        <circle cx="5" cy="58" r="4.6" fill="#2B7FFF"/>
+        <text x="18" y="62" fill="#8B95A5">CompB — SPA1-ePDZ, constitutive at the rim</text>
+        <use href="#d-hex" transform="translate(5,76)" fill="#00D4AA" opacity="0.5"/>
+        <text x="18" y="80" fill="#8B95A5">CompA_v3 — LOV2-Jα-HEX1, free, Jα docked</text>
+      </g>
+      <text x="0" y="232" font-size="13" fill="#8B95A5">With Jα docked against LOV2 the binding motif is hidden.</text>
+      <text x="0" y="251" font-size="13" fill="#8B95A5">The plug protein stays cytoplasmic and material moves</text>
+      <text x="0" y="270" font-size="13" fill="#8B95A5">freely between compartments.</text>
+      <text x="0" y="298" font-size="12" fill="#6B7280" font-style="italic">No light means no plug — fail-safe open.</text>
+    </g>
+
+    <!-- PANEL 3 -->
+    <g transform="translate(890,0)">
+      <text x="0" y="16" font-size="13" font-weight="700" fill="#5B9FFF" letter-spacing="0.6">3 · 450 nm — RECRUITED, OCCLUDED</text>
+      <rect x="0" y="30" width="390" height="92" fill="url(#d-glow)"/>
+      <g stroke="#2B7FFF" stroke-width="1.7" opacity="0.7">
+        <line x1="136" y1="50" x2="174" y2="86"/><line x1="194" y1="48" x2="196" y2="86"/><line x1="256" y1="50" x2="218" y2="86"/>
+      </g>
+      <text x="266" y="58" font-size="12" fill="#5B9FFF">450 nm</text>
+      <rect x="0" y="92" width="390" height="104" fill="url(#d-cyto)"/>
+      <line x1="0" y1="92" x2="390" y2="92" stroke="#2E4057" stroke-width="3.4"/>
+      <line x1="0" y1="196" x2="390" y2="196" stroke="#2E4057" stroke-width="3.4"/>
+      <rect x="190" y="92" width="9" height="34" fill="#2E4057"/>
+      <rect x="190" y="162" width="9" height="34" fill="#2E4057"/>
+      <g fill="#2B7FFF">
+        <circle cx="184" cy="132" r="4.6"/><circle cx="184" cy="156" r="4.6"/>
+        <circle cx="205" cy="132" r="4.6"/><circle cx="205" cy="156" r="4.6"/>
+      </g>
+      <g fill="#00D4AA">
+        <use href="#d-hex" transform="translate(186,130)"/><use href="#d-hex" transform="translate(195,138)"/>
+        <use href="#d-hex" transform="translate(186,146)"/><use href="#d-hex" transform="translate(195,154)"/>
+        <use href="#d-hex" transform="translate(186,160)"/><use href="#d-hex" transform="translate(204,146)"/>
+        <use href="#d-hex" transform="translate(177,138)"/><use href="#d-hex" transform="translate(177,154)"/>
+      </g>
+      <path d="M128,112 Q154,122 172,132" stroke="#00D4AA" stroke-width="1.8" fill="none" marker-end="url(#d-flow)" opacity="0.8"/>
+      <use href="#d-hex" transform="translate(118,108)" fill="#00D4AA" opacity="0.55"/>
+      <line x1="28" y1="144" x2="146" y2="144" stroke="#00D4AA" stroke-width="2.2" marker-end="url(#d-flow)" opacity="0.5"/>
+      <line x1="158" y1="120" x2="158" y2="168" stroke="#EF4444" stroke-width="2.8"/>
+      <text x="0" y="232" font-size="13" fill="#8B95A5">Light undocks Jα and exposes the motif. The anchor</text>
+      <text x="0" y="251" font-size="13" fill="#8B95A5">captures it, and HEX1 oligomerizes at the anchored site</text>
+      <text x="0" y="270" font-size="13" fill="#8B95A5">into a plug that occludes the pore.</text>
+      <text x="0" y="298" font-size="12" fill="#6B7280" font-style="italic">Thermal reversion reopens it with no input.</text>
+    </g>
+  </svg>
+  </div>
+
+  <div class="note" style="margin-top:26px;">
+    <p class="small">
+      <strong class="amber">This shows the intended mechanism, not a measured result.</strong>
+      Stage 1 is established <em>N. crassa</em> biology. Stages 2 and 3 are the behavior our constructs
+      are designed to produce — whether they do is precisely what Gate 1 and Gate 2 determine.
+    </p>
+  </div>
+  <div class="slide-no">05</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 6 · IP ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Intellectual Property</p>
+  <h2 class="headline">Five patent families — <span class="cyan">provisional filed</span></h2>
+
+  <div class="row fill" style="gap:44px;">
+    <div class="col">
+      <table class="data">
+        <thead><tr><th style="width:5%;">#</th><th style="width:30%;">Family</th><th style="width:50%;">Coverage</th><th style="width:15%;">Strength</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">01</td><td class="key">Metabolically orthogonal chassis</td><td>Specific genotype + six-gene knockout screening method</td><td><span class="badge badge-high">High</span></td></tr>
+          <tr><td class="hl">02</td><td class="key">Optogenetic septal pore valve</td><td>LOV2-Jα-HEX1 + SPA1-ePDZ constructs &amp; method of flow control</td><td><span class="badge badge-high">High</span></td></tr>
+          <tr><td class="hl">03</td><td class="key">Living microfluidic device</td><td>Chip + organism + scaffold as an integrated system</td><td><span class="badge badge-high">High</span></td></tr>
+          <tr><td class="hl">04</td><td class="key">H-tree scaffold, fungal dimensions</td><td>Fungal-specific channel geometry (13–20 µm) novel over PDMS art</td><td><span class="badge badge-med">Med</span></td></tr>
+          <tr><td class="hl">05</td><td class="key">Six-gene chassis (Δcre-1 + Δwc-1)</td><td>Requirement for 450 nm optogenetic activation in an orthogonal host</td><td><span class="badge badge-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col" style="max-width:400px; display:flex; flex-direction:column; gap:18px;">
+      <div class="note-cyan">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:10px;">Status</p>
+        <p style="font-size:19px; font-family:var(--font-display); font-weight:700; color:var(--white); line-height:1.35;">US provisional 64/087,071</p>
+        <p class="small" style="margin-top:7px;">Filed June 10, 2026. Michael McKenna is sole applicant; the application is owned outright with no institutional encumbrance.</p>
+      </div>
+      <div class="card-dark">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:10px;">Freedom to Operate</p>
+        <p class="small" style="margin-bottom:8px;"><strong>iLID system</strong> (Strickland 2012) — FTO check pending; design-around identified (alternative PDZ pairs).</p>
+        <p class="small" style="margin-bottom:8px;"><strong>HEX1 / SPA1 biology</strong> — natural <em>N. crassa</em> genes, no IP restrictions.</p>
+        <p class="small"><strong>H-tree scaffold</strong> — public domain; the fungal-specific dimensions are the novel contribution.</p>
+      </div>
+      <div class="card-dark">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--slate); margin-bottom:8px;">Next Step</p>
+        <p class="small">Non-provisional conversion with a commissioned FTO search, plus a PCT option.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">06</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 7 · PRODUCT ROADMAP ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Product Roadmap</p>
+  <h2 class="headline">From academic kits to platform licensing</h2>
+
+  <table class="data" style="font-size:14px;">
+    <thead>
+      <tr><th style="width:17%;">Sequencing</th><th style="width:15%;">Product</th><th style="width:30%;">Description</th><th style="width:20%;">Target market</th><th style="width:18%;">Price point</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-high">First post-validation</span></td>
+        <td class="key">Sivoro Start</td>
+        <td>Strain + scaffold kit · academic labs · drug screening, toxicology</td>
+        <td>University research labs</td>
+        <td class="hl">$2,500 / kit</td>
+      </tr>
+      <tr>
+        <td><span class="badge" style="background:rgba(43,127,255,0.12); color:#5B9FFF; border:1px solid rgba(43,127,255,0.3);">Follows Start</span></td>
+        <td class="key">Sivoro Organ</td>
+        <td>Organ-on-chip integration · liver, gut, blood-brain barrier models</td>
+        <td>Pharma R&amp;D</td>
+        <td class="hl">$50k–150k platform</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-med">Follows Organ</span></td>
+        <td class="key">Sivoro License</td>
+        <td>IP licensing + custom strains to PDMS chip manufacturers</td>
+        <td>Microfluidics OEMs</td>
+        <td class="hl">5–10% royalty</td>
+      </tr>
+      <tr>
+        <td><span class="badge" style="background:rgba(139,149,165,0.1); color:var(--slate); border:1px solid rgba(139,149,165,0.25);">Long-term</span></td>
+        <td class="key">Sivoro Dx</td>
+        <td>Research-use-only assay formats. Clinical pathways are a long-term possibility and not a current program.</td>
+        <td>Research use only</td>
+        <td class="hl">Per-assay pricing</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row" style="margin-top:auto; gap:28px; align-items:flex-end;">
+    <div class="col">
+      <p class="micro" style="letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); margin-bottom:16px;">TAM Expansion</p>
+      <div class="grid-3" style="gap:22px;">
+        <div>
+          <p style="font-family:var(--font-display); font-size:32px; font-weight:700; color:var(--cyan);">$500M</p>
+          <div class="bar-track" style="margin:9px 0 8px;"><div class="bar-fill" style="width:10%; background:#00D4AA;"></div></div>
+          <p class="micro">Academic microfluidics</p>
+        </div>
+        <div>
+          <p style="font-family:var(--font-display); font-size:32px; font-weight:700; color:#5B9FFF;">$2B</p>
+          <div class="bar-track" style="margin:9px 0 8px;"><div class="bar-fill" style="width:40%; background:#2B7FFF;"></div></div>
+          <p class="micro">Organ-on-chip by 2030</p>
+        </div>
+        <div>
+          <p style="font-family:var(--font-display); font-size:32px; font-weight:700; color:var(--amber);">$5B+</p>
+          <div class="bar-track" style="margin:9px 0 8px;"><div class="bar-fill" style="width:100%; background:#F5A623;"></div></div>
+          <p class="micro">PDMS replacement licensing</p>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="max-width:360px;">
+      <div class="card-dark">
+        <p class="micro">
+          <strong>Market sizing note.</strong> These are internal estimates. Segment sizing is derived from
+          published market reports and our own assumptions about addressable share; treat them as
+          directional rather than researched figures.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">07</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 8 · COMPETITIVE LANDSCAPE ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Competitive Landscape</p>
+  <h2 class="headline">The only <span class="cyan">living</span>, self-assembling microfluidic platform</h2>
+
+  <div class="row fill center" style="gap:44px;">
+    <div class="col">
+      <table class="data" style="font-size:14px;">
+        <thead><tr><th style="width:30%;">Competitor</th><th style="width:33%;">Technology</th><th style="width:37%;">Sivoro advantage</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Emulate, Inc.</td><td>Organ-on-chip (PDMS + mechanical stretch)</td><td>No living channels, no optogenetics; instruments $200k+</td></tr>
+          <tr><td class="key">CN Bio Innovations</td><td>Organ-on-chip (PDMS)</td><td>Lower cost, faster design iteration</td></tr>
+          <tr><td class="key">Micronit</td><td>Glass/PDMS fabrication services</td><td>Sivoro requires no cleanroom</td></tr>
+          <tr><td class="key">Academic PDMS labs</td><td>Custom fabrication, service model</td><td>A standard product, not a custom service</td></tr>
+          <tr><td class="key">Fluidigm / Standard BioTools</td><td>Integrated fluidic circuits</td><td>Price point 10× higher; no biological actuation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col" style="max-width:480px;">
+      <div class="card" style="padding:22px 24px;">
+        <svg viewBox="0 0 420 320" style="width:100%; display:block;" aria-hidden="true">
+          <rect x="0" y="0" width="420" height="320" rx="8" fill="#0B0F19" stroke="#1F2937"/>
+          <g stroke="#1F2937" stroke-width="1" stroke-dasharray="5 5">
+            <line x1="210" y1="34" x2="210" y2="276"/><line x1="40" y1="155" x2="390" y2="155"/>
+          </g>
+          <text x="46" y="28" font-size="9" fill="#4B5563" letter-spacing="0.08em">COMPLEX + PASSIVE</text>
+          <text x="384" y="28" font-size="9" fill="#4B5563" letter-spacing="0.08em" text-anchor="end">COMPLEX + ACTIVE</text>
+          <text x="46" y="292" font-size="9" fill="#4B5563" letter-spacing="0.08em">SIMPLE + PASSIVE</text>
+          <text x="384" y="292" font-size="9" fill="#4B5563" letter-spacing="0.08em" text-anchor="end">SIMPLE + ACTIVE</text>
+          <text x="210" y="312" font-size="10" fill="#8B95A5" text-anchor="middle">ACTIVE CONTROL →</text>
+          <text x="-155" y="16" font-size="10" fill="#8B95A5" text-anchor="middle" transform="rotate(-90)">← FABRICATION COMPLEXITY</text>
+
+          <g>
+            <circle cx="100" cy="72" r="6" fill="#4B5563"/><text x="112" y="76" font-size="11" fill="#8B95A5">Micronit</text>
+            <circle cx="300" cy="86" r="6" fill="#4B5563"/><text x="312" y="90" font-size="11" fill="#8B95A5">Fluidigm</text>
+            <circle cx="228" cy="118" r="6" fill="#4B5563"/><text x="240" y="122" font-size="11" fill="#8B95A5">Emulate</text>
+            <circle cx="142" cy="152" r="6" fill="#4B5563"/><text x="154" y="156" font-size="11" fill="#8B95A5">CN Bio</text>
+            <circle cx="84" cy="236" r="6" fill="#4B5563"/><text x="96" y="240" font-size="11" fill="#8B95A5">Academic labs</text>
+          </g>
+
+          <circle cx="330" cy="228" r="26" fill="rgba(0,212,170,0.16)"/>
+          <circle cx="330" cy="228" r="9" fill="#00D4AA"/>
+          <text x="330" y="198" font-size="12" fill="#00D4AA" font-weight="700" text-anchor="middle">SIVORO</text>
+          <text x="330" y="266" font-size="9.5" fill="#8B95A5" text-anchor="middle">Living · zero cleanroom</text>
+        </svg>
+        <p class="micro" style="margin-top:12px;">
+          The lower-right quadrant — simple fabrication with active biological control — is unoccupied.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">08</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 9 · BUSINESS MODEL ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Business Model</p>
+  <h2 class="headline">Three revenue streams, expanding margin over time</h2>
+
+  <div class="grid-3 fill" style="align-items:stretch;">
+    <div class="card card-accent" style="display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan);">Stream 1</p>
+          <h3 style="font-size:21px; margin:8px 0 4px;">Academic Kits</h3>
+          <p class="micro">First post-validation stream</p>
+        </div>
+        <p style="font-family:var(--font-display); font-size:34px; font-weight:700; color:var(--cyan);">70%</p>
+      </div>
+      <p class="body" style="margin-top:16px;">Sivoro Start kit: strain, scaffold and protocols. Recurring revenue from media replacements and strain upgrades.</p>
+      <div class="card-dark" style="margin-top:auto; padding:13px 15px;">
+        <p class="small"><strong>$2,500</strong> starter · <strong>$500</strong> reagent kit (20 assays)</p>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:2px solid var(--blue); display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:#5B9FFF;">Stream 2</p>
+          <h3 style="font-size:21px; margin:8px 0 4px;">Pharma Platforms</h3>
+          <p class="micro">Follows the kit</p>
+        </div>
+        <p style="font-family:var(--font-display); font-size:34px; font-weight:700; color:#5B9FFF;">60%</p>
+      </div>
+      <p class="body" style="margin-top:16px;">Sivoro Organ platform with organ-chip integration. Custom strain engineering plus service contracts.</p>
+      <div class="card-dark" style="margin-top:auto; padding:13px 15px;">
+        <p class="small"><strong>$50k–150k</strong> platform · <strong>$10k–30k</strong> annual service</p>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:2px solid var(--amber); display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--amber);">Stream 3</p>
+          <h3 style="font-size:21px; margin:8px 0 4px;">IP Licensing</h3>
+          <p class="micro">Follows the platform</p>
+        </div>
+        <p style="font-family:var(--font-display); font-size:34px; font-weight:700; color:var(--amber);">90%</p>
+      </div>
+      <p class="body" style="margin-top:16px;">License strain and valve IP to PDMS manufacturers. Pure IP — the lowest cost to deliver.</p>
+      <div class="card-dark" style="margin-top:auto; padding:13px 15px;">
+        <p class="small"><strong>Non-exclusive</strong> 5–7% royalty · <strong>Exclusive</strong> 10–12% + upfront</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px;">
+    <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; margin-bottom:12px;">Illustrative revenue mix, third year of sales</p>
+    <div style="display:flex; height:30px; border-radius:6px; overflow:hidden;">
+      <div style="flex:40; background:#00D4AA; display:flex; align-items:center; justify-content:center;"><span style="font-size:12px; font-weight:700; color:#0B0F19;">40% Kits</span></div>
+      <div style="flex:30; background:#1E63D6; display:flex; align-items:center; justify-content:center;"><span style="font-size:12px; font-weight:700; color:#fff;">30% Platforms</span></div>
+      <div style="flex:30; background:#F5A623; display:flex; align-items:center; justify-content:center;"><span style="font-size:12px; font-weight:700; color:#0B0F19;">30% Licensing</span></div>
+    </div>
+    <p class="micro" style="margin-top:10px;">Modeled gross margins, pre-validation. No product has yet been built or sold.</p>
+  </div>
+  <div class="slide-no">09</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 10 · DEVELOPMENT STATUS ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Development Status</p>
+  <h2 class="headline">Computational phases complete. <span class="cyan">Two experimental gates next.</span></h2>
+
+  <div class="row fill center" style="gap:52px;">
+    <div class="col" style="max-width:480px;">
+      <p class="body" style="margin-bottom:22px;">
+        Metabolic modeling, the knockout screen, valve design and scaffold design are done.
+        Two biophysical measurements now determine whether the valve works.
+      </p>
+      <div class="callout" style="margin-bottom:26px;">
+        <p style="font-size:17px; color:var(--white); line-height:1.55;">
+          Chassis construction follows those results rather than preceding them.
+        </p>
+      </div>
+      <div class="note">
+        <p class="small">
+          <strong class="amber">Why this ordering.</strong> Strain engineering is the expensive step.
+          There is no reason to spend it before the valve protein is known to behave. Both gates run
+          on standard instrumentation at an established core facility, and each has a construct-level
+          fix already designed if it fails.
+        </p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card" style="padding:26px 28px;">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:16px;">Validation Sequence</p>
+
+        <div class="gate-row">
+          <span class="gate-mark gate-done">✓</span>
+          <div><p class="gate-title">Metabolic modeling, KO screen, valve design, scaffold design</p><p class="gate-note">Complete — all computational</p></div>
+        </div>
+
+        <div class="gate-row">
+          <span class="gate-mark gate-diamond"><span>G1</span></span>
+          <div><p class="gate-title">SEC-MALS on CompA_v3</p><p class="gate-note mono">Mw ≥ 1000 kDa, Mw/Mn &lt; 1.5 (R_h ≥ 28 nm)</p></div>
+        </div>
+
+        <div class="gate-row">
+          <span class="gate-mark gate-diamond"><span>G2</span></span>
+          <div><p class="gate-title">BLI/SPR — Jα motif to ePDZ anchor</p><p class="gate-note mono">K_d ≤ 1 µM lit, ≥10× dark/lit contrast</p></div>
+        </div>
+
+        <div class="divider-label"><span>Contingent on both gates</span></div>
+
+        <div class="gate-row gate-pending"><span class="gate-mark"></span><div><p class="gate-title">Six-gene chassis construction</p><p class="gate-note mono">PCR-verified knockouts</p></div></div>
+        <div class="gate-row gate-pending"><span class="gate-mark"></span><div><p class="gate-title">Valve function in hypha (microscopy)</p><p class="gate-note mono">Reversible reduction in cross-septal transport at 450 nm</p></div></div>
+        <div class="gate-row gate-pending"><span class="gate-mark"></span><div><p class="gate-title">Prototype chip colonization</p><p class="gate-note mono">Fluorescent flow through network</p></div></div>
+        <div class="gate-row gate-pending"><span class="gate-mark"></span><div><p class="gate-title">First academic beta site</p><p class="gate-note mono">LOI from 3 labs</p></div></div>
+
+        <p class="micro" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          No month numbers are given: a gated plan should not promise dates it cannot control.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">10</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 11 · TRACTION ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Traction to Date</p>
+  <h2 class="headline">Computational validation complete</h2>
+
+  <div class="grid-4" style="margin-bottom:34px;">
+    <div class="card" style="text-align:center; padding:28px 20px;">
+      <p class="stat-num">10,440</p>
+      <p class="stat-label">Knockout pairs screened <em>in silico</em><br>from a 145-gene pool</p>
+    </div>
+    <div class="card" style="text-align:center; padding:28px 20px;">
+      <p class="stat-num">16</p>
+      <p class="stat-label">Strains clearing the<br>chip-integration threshold</p>
+    </div>
+    <div class="card" style="text-align:center; padding:28px 20px;">
+      <p class="stat-num">2</p>
+      <p class="stat-label">Constructs designed,<br>codon-optimized, modeled</p>
+    </div>
+    <div class="card" style="text-align:center; padding:28px 20px;">
+      <p class="stat-num">7,600+</p>
+      <p class="stat-label">Lines of modeling<br>and analysis code</p>
+    </div>
+  </div>
+
+  <div class="row fill" style="gap:28px;">
+    <div class="col">
+      <div class="note" style="height:100%;">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:10px;">What the structure prediction does and does not say</p>
+        <p class="small">
+          Per-domain confidence is high — <strong>pLDDT 91</strong> for LOV2, <strong>88</strong> for HEX1.
+          That says each domain is likely to fold correctly. It does not address whether the two
+          components bind each other.
+        </p>
+        <p class="small" style="margin-top:10px;">
+          Our construct presents the binding motif through an internal linker rather than at a free
+          C-terminus, and multimer prediction of the lit-state complex returned an inconclusive
+          <strong>ipTM of 0.18</strong>. That is the open question, and it is what Gate 2 measures.
+        </p>
+      </div>
+    </div>
+    <div class="col" style="max-width:420px;">
+      <div class="note-cyan" style="height:100%;">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:10px;">Cross-species replication</p>
+        <p class="small">
+          The orthogonality strategy was re-run <em>in silico</em> on <em>Aspergillus nidulans</em>
+          (iMA871, 871 genes, ~170M years of divergence). An orthologous double knockout reaches
+          COS 0.508 / RBS 0.958 — stronger reagent blocking than the <em>N. crassa</em> equivalent.
+        </p>
+        <p class="micro" style="margin-top:10px;">A computational replication in a second species, not wet-lab validation.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">11</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 12 · TEAM ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Team</p>
+  <h2 class="headline">Founder, contractors, and the hires that come with funding</h2>
+
+  <div class="row fill" style="gap:48px;">
+    <div class="col" style="max-width:520px;">
+      <div class="card card-accent" style="height:100%;">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan);">Founder</p>
+        <h3 style="font-size:30px; margin:10px 0 4px;">Michael McKenna</h3>
+        <p class="small" style="margin-bottom:20px;">Computational biology · Metabolic modeling · Microfluidics</p>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <p class="body">Complete computational pipeline — 7,600+ lines of modeling code, genome-scale metabolic modeling (iJDZ836), ColabFold structural modeling.</p>
+          <p class="body">Screened 10,440 knockout combinations using a custom Composite Orthogonality Score; designed and structurally modeled two optogenetic constructs.</p>
+          <p class="body">US provisional application 64/087,071 filed June 10, 2026 — five claim families, sole applicant, no institutional encumbrance.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="note-cyan">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:8px;">How the bench works</p>
+        <p class="small">
+          Sivoro does not operate a laboratory and does not intend to before validation. Gene synthesis
+          and cloning are contracted commercially; protein expression, SEC-MALS and BLI run at university
+          core facilities on a fee-for-service basis, all in the United States. Sivoro retains all IP.
+        </p>
+      </div>
+
+      <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; margin-top:4px;">Contract &amp; consulting roles</p>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card-dark">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <h3 style="font-size:16px; margin:0;">Fungal Geneticist</h3>
+            <span class="micro cyan">Contractor</span>
+          </div>
+          <p class="micro" style="margin-top:6px;"><em>N. crassa</em> transformation for chassis construction, engaged after the gates clear. Work performed at a contracted facility.</p>
+        </div>
+        <div class="card-dark">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <h3 style="font-size:16px; margin:0;">Protein Biochemist</h3>
+            <span class="micro amber">Consultant, engaged at Gate 1</span>
+          </div>
+          <p class="micro" style="margin-top:6px;">Executes SEC-MALS and BLI/SPR validation. <em>E. coli</em> / <em>Pichia</em> expression and purification.</p>
+        </div>
+        <div class="card-dark">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <h3 style="font-size:16px; margin:0;">Microfluidics Engineer</h3>
+            <span class="micro" style="color:#5B9FFF;">First full-time hire, post-validation</span>
+          </div>
+          <p class="micro" style="margin-top:6px;">Owns chip fabrication — SU-8, PDMS, organ-chip integration.</p>
+        </div>
+      </div>
+
+      <div class="card-dark" style="margin-top:auto;">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--slate); margin-bottom:6px;">Academic mentors</p>
+        <p class="micro">
+          Dr. Timothy James (Mycology, University of Michigan) has advised the founder academically on
+          <em>Neurospora</em> biology. Dr. James holds no position, equity, or commercial relationship
+          with Sivoro Microfluidics.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">12</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 13 · USE OF FUNDS ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">Use of Funds</p>
+  <h2 class="headline">$1.5M seed — 18 months to a functional prototype</h2>
+
+  <div class="row fill" style="gap:44px;">
+    <div class="col">
+      <table class="data" style="font-size:14px;">
+        <thead><tr><th style="width:38%;">Category</th><th style="width:14%; text-align:right;">Amount</th><th style="width:48%;">Description</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Contracted lab &amp; core facilities</td><td class="hl" style="text-align:right;">$400k</td><td>Core-facility access, SEC-MALS and BLI service contracts, consumables</td></tr>
+          <tr><td class="key">Strain construction</td><td class="hl" style="text-align:right;">$300k</td><td>Contracted gene synthesis, cloning, strain engineering · 18 months</td></tr>
+          <tr><td class="key">Founder salary + ops</td><td class="hl" style="text-align:right;">$250k</td><td>18 months runway</td></tr>
+          <tr><td class="key">Protein validation</td><td class="hl" style="text-align:right;">$200k</td><td><em>E. coli</em> / <em>Pichia</em> expression, purification, BLI/SPR</td></tr>
+          <tr><td class="key">Chip prototyping</td><td class="hl" style="text-align:right;">$150k</td><td>SU-8 masters, PDMS, photomasks, microscope time</td></tr>
+          <tr><td class="key">IP legal</td><td class="hl" style="text-align:right;">$100k</td><td>Non-provisional conversion + FTO · US + PCT option</td></tr>
+          <tr><td class="key">Contingency (15%)</td><td class="hl" style="text-align:right;">$100k</td><td>Unforeseen costs</td></tr>
+          <tr style="border-top:2px solid #374151;"><td style="color:var(--white); font-weight:700;">Total</td><td class="hl" style="text-align:right; font-size:16px;">$1,500k</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="micro" style="margin-top:14px;">Sivoro runs no lab of its own, so the largest line is contracted work at core facilities rather than capital equipment.</p>
+    </div>
+
+    <div class="col" style="max-width:430px; display:flex; flex-direction:column;">
+      <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; margin-bottom:14px;">Allocation</p>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span class="small wht">Contracted lab &amp; core</span><span class="small cyan" style="font-weight:600;">27%</span></div><div class="bar-track"><div class="bar-fill" style="width:27%; background:#00D4AA;"></div></div></div>
+        <div><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span class="small wht">Strain construction</span><span class="small" style="color:#00B894; font-weight:600;">20%</span></div><div class="bar-track"><div class="bar-fill" style="width:20%; background:#00B894;"></div></div></div>
+        <div><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span class="small wht">Founder + ops</span><span class="small" style="color:#2B7FFF; font-weight:600;">17%</span></div><div class="bar-track"><div class="bar-fill" style="width:17%; background:#2B7FFF;"></div></div></div>
+        <div><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span class="small wht">Protein validation</span><span class="small" style="color:#5B9FFF; font-weight:600;">13%</span></div><div class="bar-track"><div class="bar-fill" style="width:13%; background:#5B9FFF;"></div></div></div>
+        <div><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span class="small wht">Chip prototyping</span><span class="small amber" style="font-weight:600;">10%</span></div><div class="bar-track"><div class="bar-fill" style="width:10%; background:#F5A623;"></div></div></div>
+        <div><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span class="small wht">IP legal</span><span class="small" style="color:#F7B84B; font-weight:600;">7%</span></div><div class="bar-track"><div class="bar-fill" style="width:7%; background:#F7B84B;"></div></div></div>
+        <div><div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span class="small wht">Contingency</span><span class="small" style="color:#8B95A5; font-weight:600;">7%</span></div><div class="bar-track"><div class="bar-fill" style="width:7%; background:#8B95A5;"></div></div></div>
+      </div>
+
+      <div class="card-dark" style="margin-top:auto; border-color:rgba(245,166,35,0.25);">
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:6px;">Next round</p>
+        <p style="font-size:17px; font-weight:700; color:var(--white); font-family:var(--font-display);">Series A · $5M · Q4 2027</p>
+        <p class="micro" style="margin-top:5px;">Scale production · hire sales · enter pharma pilots</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">13</div><div class="wordmark">SIVORO</div>
+</section>
+
+<!-- ══════════════ 14 · THE ASK ══════════════ -->
+<section class="slide">
+  <p class="eyebrow">The Ask</p>
+
+  <div class="row fill" style="gap:52px;">
+    <div class="col" style="max-width:450px; display:flex; flex-direction:column;">
+      <p style="font-family:var(--font-display); font-size:92px; font-weight:700; color:var(--white); line-height:1; letter-spacing:-0.03em;">$1.5M</p>
+      <p class="lead" style="margin-top:12px;">Seed round · Q1 2027</p>
+
+      <div style="margin-top:30px; display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+        <div style="display:flex; justify-content:space-between; padding:13px 18px; background:var(--surface);"><span class="small">Pre-money valuation</span><span class="small wht" style="font-weight:600;">$6M</span></div>
+        <div style="display:flex; justify-content:space-between; padding:13px 18px; background:var(--surface);"><span class="small">Post-money valuation</span><span class="small wht" style="font-weight:600;">$7.5M</span></div>
+        <div style="display:flex; justify-content:space-between; padding:13px 18px; background:var(--surface);"><span class="small">Runway</span><span class="small wht" style="font-weight:600;">18 months</span></div>
+        <div style="display:flex; justify-content:space-between; padding:13px 18px; background:var(--surface);"><span class="small">Goal</span><span class="small cyan" style="font-weight:600;">Functional prototype</span></div>
+        <div style="display:flex; justify-content:space-between; padding:13px 18px; background:var(--surface);"><span class="small">Next round</span><span class="small wht" style="font-weight:600;">Series A · Q4 2027</span></div>
+      </div>
+
+      <div class="callout" style="margin-top:auto; padding-top:8px;">
+        <p style="font-size:16px; color:var(--white); line-height:1.6;">
+          We would rather tell you what we do not yet know than describe what we have modeled
+          as though it were measured.
+        </p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:14px;">Key risks &amp; mitigations</p>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card-dark">
+          <h3 style="font-size:15px; margin-bottom:5px;">HEX1 may not oligomerize in the fusion construct</h3>
+          <p class="micro"><strong class="cyan">Mitigation:</strong> linker-length and fusion-terminus series, evaluated by the same assay. HEX1 oligomerization is well-characterized in the native protein; the open question is whether the fusion preserves it.</p>
+        </div>
+        <div class="card-dark" style="border-color:rgba(245,166,35,0.3);">
+          <h3 style="font-size:15px; margin-bottom:5px;">The internal Jα presentation may not support ePDZ binding</h3>
+          <p class="micro"><strong class="amber">Mitigation:</strong> motif-presentation series and an alternative sterically caged binding module. This is the highest-risk element of the program and our structure prediction is inconclusive (ipTM 0.18).</p>
+        </div>
+        <div class="card-dark">
+          <h3 style="font-size:15px; margin-bottom:5px;">Δwc-1 and Δcre-1 may affect growth rate or morphology</h3>
+          <p class="micro"><strong class="cyan">Mitigation:</strong> morphological characterization precedes chip loading. Contingency: alternative promoters or partial truncations that preserve optogenetic response without a growth penalty.</p>
+        </div>
+        <div class="card-dark">
+          <h3 style="font-size:15px; margin-bottom:5px;">The model likely underestimates transporter redundancy</h3>
+          <p class="micro"><strong class="cyan">Mitigation:</strong> measured orthogonality may fall below prediction. Chassis work is sequenced after valve validation and does not gate it.</p>
+        </div>
+      </div>
+
+      <div class="note-cyan" style="margin-top:16px;">
+        <p class="small">
+          <strong>Michael McKenna</strong> · <span class="cyan">hello@sivoro.bio</span> · sivoro.bio<br>
+          <span class="micro">New York, New York · US provisional 64/087,071, filed June 10, 2026</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-no">14</div><div class="wordmark">SIVORO</div>
+</section>
+</body>
+</html>
