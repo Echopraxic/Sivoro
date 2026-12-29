@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const findings = [
+  { n: '1',  title: 'Fatty-acid elongation short one NADPH', desc: '3-ketoacyl-CoA and trans-2-enoyl-CoA reduction are two separate reductions. The model paid for one, creating reducing equivalents from nothing on every pass.' },
+  { n: '6',  title: 'Acyltransferases that did not conserve acyl chains', desc: 'Substrate and product chain lengths did not match. The reactions silently transmuted one lipid into another.' },
+  { n: '6',  title: 'Molybdo-hydroxylases written as hydrolysis', desc: 'Purine hydroxylase reactions omitted NAD\u207A/NADH entirely, against EC 1.17.x.' },
+  { n: '17', title: 'Quinol formulas carrying an extra hydrogen', desc: 'Seventeen metabolites, unbalancing every reaction in which they appeared.' },
+  { n: '3',  title: 'The same compound existing twice', desc: 'Duplicate IDs split 14\u201316 reactions each between the copies, artificially disconnecting the lipid network.' },
+  { n: '1',  title: 'A sulfur atom silently dropped', desc: 'A formula written without an element count. The parser discarded it, and the charge was wrong in both reactions using it.' },
+];
+
+const tiers = [
+  {
+    id: 'qc',
+    name: 'Model QC Report',
+    tagline: 'Find out what is wrong',
+    color: '#2B7FFF',
+    price: '$6,000\u201310,000',
+    timeline: '3 weeks',
+    desc: 'A full audit of your model\u2019s chemistry, delivered as a prioritised findings memo. Every flagged reaction is referenced to its EC number, so each finding is independently checkable by your own team.',
+    features: [
+      'MEMOTE and FROG scores, chemistry subscores separated from annotation',
+      'Mass, charge and electron balance audit of every reaction',
+      'Energy-generating-cycle detection',
+      'Formula and charge audit, including formulas parsers silently drop',
+      'Duplicate-species detection',
+      'Prioritised memo: what is real, what is cosmetic, what it lets the model wrongly conclude',
+    ],
+    note: 'Does not include fixes.',
+  },
+  {
+    id: 'repair',
+    name: 'Chemistry Audit & Repair',
+    tagline: 'And then fix it',
+    color: '#00D4AA',
+    price: '$20,000\u201335,000',
+    timeline: '6\u20138 weeks',
+    desc: 'Everything in the QC Report, plus diagnosis against primary literature, a corrected model, and proof that its behaviour moved only where you intended.',
+    features: [
+      'Each error diagnosed against EC entries, IUBMB and the enzymology',
+      'Corrected model in SBML and JSON',
+      'Tiered changelog: target, before, after and source for every change',
+      'Flux-space regression proof that nothing else moved',
+      'Held-out validation with bootstrap confidence intervals',
+    ],
+    note: 'The core engagement.',
+  },
+  {
+    id: 'design',
+    name: 'Selective-Catabolism Design',
+    tagline: 'Prove what cannot exist',
+    color: '#F5A623',
+    price: '$45,000\u201375,000',
+    timeline: '10\u201314 weeks',
+    desc: 'Exhaustive, GPR-aware deletion design for one organism and one retained substrate \u2014 with a completeness certificate: a proof that the enumeration is exhaustive over the knockoutable design space.',
+    features: [
+      'Complete set of minimal deletion designs',
+      'Completeness certificate over the GPR-collapsed design space',
+      'Bypass scan of every surviving route',
+      'Gene-less-reaction coverage reported up front',
+    ],
+    note: 'Scoped to blocking and selectivity. We do not make yield or titre claims.',
+  },
+];
+---
+
+<BaseLayout
+  title="Model QC Services | Sivoro Microfluidics"
+  description="Genome-scale metabolic model auditing: mass, charge and electron balance, energy-generating-cycle detection, and exhaustive deletion design with completeness certificates. Fixed-scope engagements from $6,000."
+  keywords="genome-scale metabolic model audit, MEMOTE, FROG, model curation, mass balance, charge balance, flux balance analysis consulting, strain design, metabolic engineering services"
+>
+  <!-- Hero -->
+  <section style="padding-top:calc(64px + 5rem); padding-bottom:4rem; background:#0B0F19; border-bottom:1px solid #1F2937;">
+    <div class="container">
+      <div class="reveal" style="max-width:760px;">
+        <span class="section-label">Services</span>
+        <h1 class="headline" style="font-size:clamp(2rem,4.5vw,3.75rem);">Your Model Predicts Growth Correctly. That Is Not the Same as Being Right.</h1>
+        <p class="subhead">We audit genome-scale metabolic models for the errors that growth predictions cannot reveal — reactions that create electrons from nothing, acyl chains that change length, compounds that exist twice. Fixed scope, fixed date, your model never leaves your ownership.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+          <a href="/contact" class="btn-primary">Discuss an engagement</a>
+          <a href="#case-study" class="btn-secondary">See what we found in a public model</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why it hides -->
+  <section class="bg-surface">
+    <div class="container">
+      <div class="reveal" style="max-width:780px;">
+        <span class="section-label">The blind spot</span>
+        <h2 class="headline">Growth predictions are nearly blind to reaction chemistry</h2>
+        <p style="font-size:1.0625rem; color:#8B95A5; line-height:1.75; margin-top:1.25rem;">
+          A genome-scale model is usually judged on whether it predicts growth and gene essentiality. A reaction
+          that creates two electrons from nothing, or converts an 18-carbon acyl chain into a 16-carbon one, will
+          not announce itself in that test. It quietly widens the feasible flux space, and the model keeps
+          returning plausible growth rates.
+        </p>
+        <p style="font-size:1.0625rem; color:#8B95A5; line-height:1.75; margin-top:1rem;">
+          That is the failure mode that makes a strain design look viable on paper and fail at the bench. If you
+          are using a model to choose knockout targets, size a yield ceiling, or rank designs, these errors do not
+          show up as wrong answers. They show up as a solution space larger than reality.
+        </p>
+        <p style="font-size:1.0625rem; color:#F8F9FA; line-height:1.75; margin-top:1rem; font-weight:500;">
+          We find them by auditing every reaction for mass, charge and electron conservation against its own EC
+          number — not by comparing predictions to data.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case study -->
+  <section id="case-study" class="bg-dark">
+    <div class="container">
+      <div class="reveal" style="max-width:780px; margin-bottom:2.5rem;">
+        <span class="section-label">Case study</span>
+        <h2 class="headline">71 errors in a model the field had used for a decade</h2>
+        <p class="subhead">
+          We audited iJDZ836, the community genome-scale model of <em>Neurospora crassa</em> (Dreyfuss et al.
+          2013, <em>PLoS Comput Biol</em>) — 837 genes, 1,845 reactions, in use since publication.
+        </p>
+      </div>
+
+      <div class="reveal" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin-bottom:3rem;">
+        <div class="card" style="text-align:center;">
+          <p style="font-size:2.25rem; font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display);">71</p>
+          <p style="font-size:0.875rem; color:#8B95A5; margin:0.35rem 0 0;">distinct errors, in 15 classes</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <p style="font-size:2.25rem; font-weight:700; color:#2B7FFF; margin:0; font-family:var(--font-display);">0.31 &rarr; 0.90</p>
+          <p style="font-size:0.875rem; color:#8B95A5; margin:0.35rem 0 0;">MEMOTE score</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <p style="font-size:2.25rem; font-weight:700; color:#F5A623; margin:0; font-family:var(--font-display);">77/83</p>
+          <p style="font-size:0.875rem; color:#8B95A5; margin:0.35rem 0 0;">nutrient rescue correct, from 64/83</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <p style="font-size:2.25rem; font-weight:700; color:#F8F9FA; margin:0; font-family:var(--font-display);">0</p>
+          <p style="font-size:0.875rem; color:#8B95A5; margin:0.35rem 0 0;">visible from growth predictions</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="display:flex; flex-direction:column; gap:1rem;">
+        {findings.map(f => (
+          <div class="card" style="display:grid; grid-template-columns:64px 1fr; gap:1.5rem; align-items:start;">
+            <p style="font-size:1.75rem; font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display); text-align:center;">{f.n}</p>
+            <div>
+              <h3 style="font-size:1rem; font-weight:600; color:#F8F9FA; margin:0 0 0.35rem;">{f.title}</h3>
+              <p style="font-size:0.9375rem; color:#8B95A5; line-height:1.65; margin:0;">{f.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p class="reveal" style="font-size:0.9375rem; color:#8B95A5; line-height:1.7; margin-top:2rem; max-width:780px;">
+        Every correction is referenced to its EC number or an IUBMB entry, recorded as one row in a tiered
+        changelog with target, before-state, after-state and source, and backed by flux-space regression tests
+        confirming the model moved only where intended. A manuscript describing the curated model is in
+        preparation. We audit public models in public precisely so that client work never needs to be cited.
+      </p>
+    </div>
+  </section>
+
+  <!-- Engagements -->
+  <section class="bg-surface">
+    <div class="container">
+      <div class="reveal" style="max-width:760px; margin-bottom:3rem;">
+        <span class="section-label">Engagements</span>
+        <h2 class="headline">Three fixed-scope engagements</h2>
+        <p class="subhead">You send a model. We return a report on a named date. No retainer, no standing meetings, no open-ended discovery.</p>
+      </div>
+
+      <div class="reveal" style="display:flex; flex-direction:column; gap:2rem;">
+        {tiers.map(t => (
+          <div id={t.id} class="card" style={`border-left:3px solid ${t.color};`}>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:1rem;">
+              <div>
+                <h3 style="font-size:1.375rem; font-weight:700; color:#F8F9FA; margin:0; font-family:var(--font-display);">{t.name}</h3>
+                <p style={`font-size:0.8125rem; color:${t.color}; margin:0.25rem 0 0;`}>{t.tagline}</p>
+              </div>
+              <div style="text-align:right;">
+                <p style={`font-size:1.125rem; font-weight:700; color:${t.color}; margin:0; font-family:var(--font-display);`}>{t.price}</p>
+                <p style="font-size:0.8125rem; color:#8B95A5; margin:0.2rem 0 0;">{t.timeline}</p>
+              </div>
+            </div>
+            <p style="font-size:0.9375rem; color:#8B95A5; line-height:1.65; margin:0 0 1rem;">{t.desc}</p>
+            <ul role="list" style="list-style:none; padding:0; margin:0 0 1rem; display:flex; flex-direction:column; gap:0.45rem;">
+              {t.features.map(f => (
+                <li style="font-size:0.875rem; color:#8B95A5; display:flex; gap:0.6rem; align-items:flex-start;">
+                  <span style={`color:${t.color}; flex-shrink:0;`}>&#10003;</span><span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <p style="font-size:0.8125rem; color:#8B95A5; margin:0; font-style:italic; border-top:1px solid #1F2937; padding-top:0.85rem;">{t.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What we need / do not promise -->
+  <section class="bg-dark">
+    <div class="container">
+      <div class="reveal" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:2rem;">
+        <div class="card">
+          <span class="section-label">What we need from you</span>
+          <ul role="list" style="list-style:none; padding:0; margin:1rem 0 0; display:flex; flex-direction:column; gap:0.6rem;">
+            <li style="font-size:0.9375rem; color:#8B95A5;">The model, as SBML or JSON</li>
+            <li style="font-size:0.9375rem; color:#8B95A5;">Your medium definition and objective, as actually used</li>
+            <li style="font-size:0.9375rem; color:#8B95A5;">Optionally, phenotype data to validate against — it stays yours</li>
+            <li style="font-size:0.9375rem; color:#8B95A5;">One technical contact, answered by email</li>
+          </ul>
+          <p style="font-size:0.875rem; color:#8B95A5; margin:1.25rem 0 0; line-height:1.65;">
+            No site visit, no access to your systems, no lab work. We sign your NDA or ours. The corrected model
+            and changelog are yours on delivery, with no licence-back and no reuse by us.
+          </p>
+        </div>
+
+        <div class="card" style="border-left:3px solid #8B95A5;">
+          <span class="section-label">What we do not promise</span>
+          <ul role="list" style="list-style:none; padding:0; margin:1rem 0 0; display:flex; flex-direction:column; gap:0.85rem;">
+            <li style="font-size:0.9375rem; color:#8B95A5; line-height:1.6;">
+              <strong style="color:#F8F9FA;">That your predictions will improve.</strong> Tightening chemistry
+              removes routes the model was using, and some were compensating for incompleteness elsewhere. We
+              evaluate accuracy in both directions and report what moved each way.
+            </li>
+            <li style="font-size:0.9375rem; color:#8B95A5; line-height:1.6;">
+              <strong style="color:#F8F9FA;">A score.</strong> MEMOTE is inflated by annotation. We will tell you
+              plainly which part of any headline movement is metadata rather than chemistry.
+            </li>
+            <li style="font-size:0.9375rem; color:#8B95A5; line-height:1.6;">
+              <strong style="color:#F8F9FA;">Bench validation.</strong> This is computational work. Nothing here
+              substitutes for an experiment.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-surface">
+    <div class="container">
+      <div class="reveal" style="text-align:center; max-width:640px; margin:0 auto;">
+        <h2 class="headline">Is your model telling you the truth?</h2>
+        <p class="subhead" style="margin-bottom:2rem;">Send us the SBML file and the question you are using it to answer.</p>
+        <a href="/contact" class="btn-primary">Discuss an engagement</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
