@@ -46,13 +46,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               The carbon source screen found 24 of 78 tested sources support growth. Gene essentiality analysis flagged ~130 of 836 genes (~15.5%) as essential — the hard boundary for knockout targeting.
             </p>
             <p style="color:#8B95A5; line-height:1.7; margin-bottom:1.5rem; font-size:0.9375rem;">
-              We screened <strong style="color:#F8F9FA;">10,440 double-knockout pairs</strong> from a 145-gene pool of transporter and central carbon genes, ranking each by Composite Orthogonality Score. Sixteen strains clear the chip-integration threshold (RBS ≥ 0.868) — the recommended chassis candidates.
+              We screened all <strong style="color:#F8F9FA;">241,860 pairs</strong> of xylose-viable genes
+              exhaustively, then extended the search to larger deletion sets with an exact support-hitting
+              method. Because gene&ndash;protein&ndash;reaction rules make many nominally different knockouts
+              mathematically identical, the pairs were grouped by the reaction set they actually disable:
+              241,860 pairs collapse to 43,729 distinct blocked-reaction sets. The credible design space is
+              small and converges on the hexose-phosphate pool, and the search is proven complete to three genes.
             </p>
 
             <div style="background:rgba(245,166,35,0.06); border:1px solid rgba(245,166,35,0.2); border-radius:8px; padding:1.25rem; margin-bottom:2rem;">
-              <p style="font-size:0.9375rem; color:#F8F9FA; font-weight:600; margin:0 0 0.625rem;">Orthogonality is strong but partial, and we state it that way deliberately.</p>
+              <p style="font-size:0.9375rem; color:#F8F9FA; font-weight:600; margin:0 0 0.625rem;">Orthogonality here is a model prediction, and we state it that way deliberately.</p>
               <p style="font-size:0.875rem; color:#8B95A5; line-height:1.7; margin:0;">
-                The leading chassis blocks roughly <strong style="color:#F8F9FA;">87% of reagent uptake</strong> while sustaining xylose growth at approximately <strong style="color:#F8F9FA;">18–19% of wild-type rate</strong>. The tradeoff between blocking and fitness is a design constraint, not a defect: the chip-integration threshold is set where enough residual growth remains for robust colonization.
+                All sugars tested are blocked in the model while xylose, which enters metabolism below the
+                block, is largely spared. The lead design and its growth figures are held back pending peer
+                review. What matters for diligence is the status: these are flux-balance predictions, not
+                measured phenotypes. Genome-scale models understate transporter redundancy, so measured
+                selectivity may fall short of prediction &mdash; the chassis is therefore characterized at the
+                bench before any chip is loaded, and it is sequenced after the two biophysical valve gates.
               </p>
             </div>
 
@@ -93,11 +103,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <div class="card" style="flex:1; min-width:180px; padding:1rem;">
                 <p style="font-size:0.75rem; color:#8B95A5; margin:0 0 0.25rem; text-transform:uppercase; letter-spacing:0.08em;">KO Pairs Screened</p>
-                <p style="font-size:1rem; font-weight:600; color:#00D4AA; margin:0;">10,440</p>
+                <p style="font-size:1rem; font-weight:600; color:#00D4AA; margin:0;">241,860</p>
               </div>
               <div class="card" style="flex:1; min-width:180px; padding:1rem;">
-                <p style="font-size:0.75rem; color:#8B95A5; margin:0 0 0.25rem; text-transform:uppercase; letter-spacing:0.08em;">Chip-Eligible Strains</p>
-                <p style="font-size:1rem; font-weight:600; color:#F8F9FA; margin:0;">16</p>
+                <p style="font-size:0.75rem; color:#8B95A5; margin:0 0 0.25rem; text-transform:uppercase; letter-spacing:0.08em;">Blocked-Reaction Sets</p>
+                <p style="font-size:1rem; font-weight:600; color:#F8F9FA; margin:0;">43,729</p>
               </div>
             </div>
           </div>
@@ -157,7 +167,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <circle cx="30" cy="257" r="5" fill="#00D4AA" opacity="0.5"/>
                 <text x="42" y="261" font-size="10" fill="#8B95A5">Xylose pathway active</text>
                 <line x1="196" y1="257" x2="212" y2="257" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 3"/>
-                <text x="218" y="261" font-size="10" fill="#8B95A5">~87% of reagent uptake blocked</text>
+                <text x="218" y="261" font-size="10" fill="#8B95A5">all tested sugars blocked (model prediction)</text>
               </svg>
             </div>
 

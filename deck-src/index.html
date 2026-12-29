@@ -233,12 +233,12 @@
       <h3 style="font-size:20px; margin:10px 0 12px;">Metabolically Orthogonal <em>N. crassa</em></h3>
       <p class="body">
         Engineered to run on xylose while uptake of reagent sugars and metabolites is substantially
-        reduced. Six-gene knockout selected <em>in silico</em> from 10,440 pairwise combinations
-        across a 145-gene pool.
+        blocked at the hexose-phosphate junction they all converge on. Six-gene knockout selected
+        <em>in silico</em> from an exhaustive 241,860-pair search.
       </p>
       <div class="note" style="margin-top:14px; padding:13px 15px;">
         <p class="small" style="color:var(--white);"><strong>Partial by design.</strong></p>
-        <p class="micro" style="margin-top:5px;">~87% of reagent uptake blocked, xylose growth sustained at ~18–19% of wild-type rate. The tradeoff is a design constraint, not a defect.</p>
+        <p class="micro" style="margin-top:5px;">All tested sugars blocked in the model; xylose enters below the block and is largely spared. A flux-balance prediction, not a measured phenotype — the lead design is held back pending peer review.</p>
       </div>
       <div style="margin-top:auto; padding-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
         <span class="badge badge-high">Composition of matter</span>
@@ -703,8 +703,8 @@
 
   <div class="grid-4" style="margin-bottom:34px;">
     <div class="card" style="text-align:center; padding:28px 20px;">
-      <p class="stat-num">10,440</p>
-      <p class="stat-label">Knockout pairs screened <em>in silico</em><br>from a 145-gene pool</p>
+      <p class="stat-num">241,860</p>
+      <p class="stat-label">Gene pairs screened exhaustively <em>in silico</em><br>design space complete to three genes</p>
     </div>
     <div class="card" style="text-align:center; padding:28px 20px;">
       <p class="stat-num">16</p>
@@ -738,13 +738,13 @@
     </div>
     <div class="col" style="max-width:420px;">
       <div class="note-cyan" style="height:100%;">
-        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:10px;">Cross-species replication</p>
+        <p class="micro" style="letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:10px;">Why the design space is small</p>
         <p class="small">
-          The orthogonality strategy was re-run <em>in silico</em> on <em>Aspergillus nidulans</em>
-          (iMA871, 871 genes, ~170M years of divergence). An orthologous double knockout reaches
-          COS 0.508 / RBS 0.958 — stronger reagent blocking than the <em>N. crassa</em> equivalent.
+          Every reagent sugar funnels into glucose-6-/fructose-6-phosphate. Cutting the exits from that
+          pool blocks all of them at once, while xylose &mdash; which enters below the junction &mdash; is
+          spared. The search is proven complete to three deletions, so nothing of that size was missed.
         </p>
-        <p class="micro" style="margin-top:10px;">A computational replication in a second species, not wet-lab validation.</p>
+        <p class="micro" style="margin-top:10px;">A property of the network, not of any one gene. Model prediction; not yet measured at the bench.</p>
       </div>
     </div>
   </div>
@@ -764,7 +764,7 @@
         <p class="small" style="margin-bottom:20px;">Computational biology · Metabolic modeling · Microfluidics</p>
         <div style="display:flex; flex-direction:column; gap:14px;">
           <p class="body">Complete computational pipeline — 7,600+ lines of modeling code, genome-scale metabolic modeling (iJDZ836), ColabFold structural modeling.</p>
-          <p class="body">Screened 10,440 knockout combinations using a custom Composite Orthogonality Score; designed and structurally modeled two optogenetic constructs.</p>
+          <p class="body">Screened all 241,860 xylose-viable gene pairs exhaustively and proved the design space complete to three genes, after finding and correcting errors in an earlier screen of the same problem; designed and structurally modeled two optogenetic constructs.</p>
           <p class="body">US provisional application 64/087,071 filed June 10, 2026 — five claim families, sole applicant, no institutional encumbrance.</p>
         </div>
       </div>

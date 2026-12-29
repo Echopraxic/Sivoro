@@ -13,8 +13,8 @@ const milestones = [
 
 // Six-gene chassis, described by function (not locus ID) per IP strategy.
 const chassis = [
-  { n: 1, role: 'Central glycolysis enzyme', why: 'Knocked out to break glucose-route flux — forces dependence on the xylose chow feed.', tag: 'Metabolic block', color: '#00D4AA' },
-  { n: 2, role: 'Respiratory-chain subunit', why: 'Paired knockout that deepens reagent blocking while preserving residual xylose growth.', tag: 'Metabolic block', color: '#00D4AA' },
+  { n: 1, role: 'Hexose-phosphate pool exit (i)', why: 'Closes one of the two routes out of the glucose-6-/fructose-6-phosphate junction, where every reagent sugar converges.', tag: 'Metabolic block', color: '#00D4AA' },
+  { n: 2, role: 'Hexose-phosphate pool exit (ii)', why: 'Closes the second route out of the same junction. Both are needed: either one alone leaves the sugars growing.', tag: 'Metabolic block', color: '#00D4AA' },
   { n: 3, role: 'Carbon-catabolite-repression regulator', why: 'Removed to lift repression on xylose utilization — a kinetic growth benefit on the chow source.', tag: 'Kinetic tuning', color: '#2B7FFF' },
   { n: 4, role: 'Aerial-hyphae suppressor (i)', why: 'Keeps growth confined to the channel plane so the network stays a clean fluidic conduit.', tag: 'Morphology', color: '#F5A623' },
   { n: 5, role: 'Aerial-hyphae suppressor (ii)', why: 'Second morphology control that reinforces channel integrity during colonization.', tag: 'Morphology', color: '#F5A623' },
@@ -24,16 +24,16 @@ const chassis = [
 
 <BaseLayout
   title="Science | Sivoro Microfluidics"
-  description="Patent-validated computational pipeline: iJDZ836 metabolic model, 10,440 knockout combinations screened, 16 chip-eligible strains, Composite Orthogonality Score, and Aspergillus nidulans cross-species validation. ColabFold pLDDT 91/88/76."
-  keywords="chip-eligible strains, Composite Orthogonality Score, COS, iJDZ836 metabolic model, Neurospora crassa knockout screen, Aspergillus nidulans cross-species, iMA871, ColabFold pLDDT, metabolic orthogonality, synthetic biology validation, microfluidics research"
+  description="Computational pipeline for a living fungal microfluidic chip: genome-scale metabolic modelling of a xylose-selective Neurospora crassa chassis and ColabFold structural modelling of an optogenetic septal pore valve."
+  keywords="Neurospora crassa, genome-scale metabolic model, xylose-selective chassis, optogenetic septal pore valve, LOV2, HEX1, living microfluidics"
 >
   <!-- Hero -->
   <section style="padding-top:calc(64px + 5rem); padding-bottom:4rem; background:#0B0F19; border-bottom:1px solid #1F2937;">
     <div class="container">
       <div class="reveal" style="max-width:760px;">
         <span class="section-label">Science</span>
-        <h1 class="headline" style="font-size:clamp(2rem,4.5vw,3.75rem);">Computational validation complete</h1>
-        <p class="subhead">From a genome-scale metabolic model to 16 chip-eligible strains, a structurally modeled optogenetic valve, and a cross-species proof point — every computational phase is done and covered by a filed provisional patent. Two biophysical gates come next.</p>
+        <h1 class="headline" style="font-size:clamp(2rem,4.5vw,3.75rem);">The computational groundwork</h1>
+        <p class="subhead">A genome-scale metabolic model of a xylose-selective chassis and a structurally modelled optogenetic valve. The computational phases are complete; the biophysical gates below are what the design now rests on.</p>
       </div>
     </div>
   </section>
@@ -43,16 +43,16 @@ const chassis = [
     <div class="container">
       <div class="reveal-stagger reveal" style="display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; text-align:center;">
         <div>
-          <p style="font-size:clamp(1.75rem,3.6vw,2.75rem); font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display);">10,440</p>
-          <p style="font-size:0.8125rem; color:#8B95A5; margin:0.25rem 0 0;">KO combinations screened</p>
+          <p style="font-size:clamp(1.75rem,3.6vw,2.75rem); font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display);">241,860</p>
+          <p style="font-size:0.8125rem; color:#8B95A5; margin:0.25rem 0 0;">Gene pairs screened exhaustively</p>
         </div>
         <div>
-          <p style="font-size:clamp(1.75rem,3.6vw,2.75rem); font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display);">16</p>
-          <p style="font-size:0.8125rem; color:#8B95A5; margin:0.25rem 0 0;">Chip-eligible strains</p>
+          <p style="font-size:clamp(1.75rem,3.6vw,2.75rem); font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display);">&le;3</p>
+          <p style="font-size:0.8125rem; color:#8B95A5; margin:0.25rem 0 0;">Genes &mdash; design space proven complete</p>
         </div>
         <div>
           <p style="font-size:clamp(1.75rem,3.6vw,2.75rem); font-weight:700; color:#00D4AA; margin:0; font-family:var(--font-display);">2</p>
-          <p style="font-size:0.8125rem; color:#8B95A5; margin:0.25rem 0 0;">Species validated</p>
+          <p style="font-size:0.8125rem; color:#8B95A5; margin:0.25rem 0 0;">Biophysical gates pending</p>
         </div>
         <div>
           <p style="font-size:clamp(1.75rem,3.6vw,2.75rem); font-weight:700; color:#F5A623; margin:0; font-family:var(--font-display);">Filed</p>
@@ -67,8 +67,7 @@ const chassis = [
     <div class="container">
       <div class="tab-list" role="tablist" aria-label="Science data">
         <button class="tab-btn active" role="tab" data-tab="metabolic" aria-selected="true">Metabolic Modeling</button>
-        <button class="tab-btn" role="tab" data-tab="strains" aria-selected="false">Chip-Eligible Strains</button>
-        <button class="tab-btn" role="tab" data-tab="crossspecies" aria-selected="false">Cross-Species Validation</button>
+        <button class="tab-btn" role="tab" data-tab="strains" aria-selected="false">Chassis Design</button>
         <button class="tab-btn" role="tab" data-tab="structural" aria-selected="false">Structural Validation</button>
       </div>
 
@@ -92,7 +91,7 @@ const chassis = [
                   <tr><td>Carbon sources tested</td><td class="highlight">78</td></tr>
                   <tr><td>Carbon sources supporting growth</td><td class="highlight">24</td></tr>
                   <tr><td>Permissive chow source</td><td class="highlight">Xylose</td></tr>
-                  <tr><td>Pairwise KO combinations</td><td>10,440</td></tr>
+                  <tr><td>Pairwise KO combinations</td><td>241,860</td></tr>
                 </tbody>
               </table>
             </div>
@@ -134,9 +133,9 @@ const chassis = [
               <p style="font-size:0.75rem; font-weight:600; color:#8B95A5; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.75rem;">Screening Funnel</p>
               <div style="display:flex; flex-direction:column; gap:0.75rem;">
                 {[
-                  { label: '145-gene candidate pool', val: '145', c: '#F8F9FA' },
-                  { label: 'Pairwise KO combinations', val: '10,440', c: '#00D4AA' },
-                  { label: 'Chip-eligible (RBS ≥ 0.868)', val: '16', c: '#00D4AA' },
+                  { label: 'Xylose-viable candidate genes', val: '696', c: '#F8F9FA' },
+                  { label: 'Gene pairs screened (exhaustive)', val: '241,860', c: '#00D4AA' },
+                  { label: 'Unique blocked-reaction sets', val: '43,729', c: '#F8F9FA' },
                   { label: 'Pipeline code', val: '7,600+ lines', c: '#F8F9FA' },
                 ].map(r => (
                   <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0; border-bottom:1px solid #1F2937;">
@@ -150,55 +149,56 @@ const chassis = [
         </div>
       </div>
 
-      <!-- Tab: Chip-Eligible Strains -->
+      <!-- Tab: Chassis Design -->
       <div id="panel-strains" class="tab-panel" role="tabpanel">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; padding-bottom:2rem; align-items:start;">
           <div>
-            <h2 class="headline-sm">16 Chip-Eligible Strains</h2>
+            <h2 class="headline-sm">Designing the Chassis</h2>
             <p style="color:#8B95A5; line-height:1.7; font-size:0.9375rem; margin-bottom:1.5rem;">
-              From <strong style="color:#F8F9FA;">10,440 pairwise knockout combinations</strong> across a 145-gene pool, each pair was ranked by the <strong style="color:#F8F9FA;">Composite Orthogonality Score (COS)</strong>. Sixteen pairs clear the chip-integration threshold of <strong style="color:#00D4AA;">RBS ≥ 0.868</strong> — these are the chassis candidates that can colonize a chip while blocking reagent metabolism.
+              All 241,860 pairs of xylose-viable genes were screened exhaustively, then extended by an exact
+              support-hitting search over larger deletion sets. Because gene–protein–reaction rules make many
+              nominally different knockouts mathematically identical, pairs were grouped by the reaction set they
+              actually disable — 241,860 pairs collapse to 43,729 distinct blocked-reaction sets.
             </p>
-
-            <div style="background:rgba(0,212,170,0.06); border:1px solid rgba(0,212,170,0.2); border-radius:8px; padding:1rem 1.25rem; margin-bottom:1.5rem;">
-              <p style="font-size:0.8125rem; font-weight:600; color:#00D4AA; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 0.5rem;">Composite Orthogonality Score</p>
-              <p style="font-family:var(--font-mono); font-size:1.0625rem; color:#F8F9FA; margin:0 0 0.625rem; text-align:center;">COS = √( CPS × RBS )</p>
-              <p style="font-size:0.8125rem; color:#8B95A5; margin:0; line-height:1.6;">
-                <strong style="color:#F8F9FA;">CPS</strong> (Chow Preservation Score) measures retained xylose growth. <strong style="color:#F8F9FA;">RBS</strong> (Reagent Block Score) = 1 − (reagent growth ÷ WT xylose growth). The geometric mean rewards pairs that block reagents <em>and</em> stay alive on chow.
+            <p style="color:#8B95A5; line-height:1.7; font-size:0.9375rem; margin-bottom:1.5rem;">
+              The credible design space is <strong style="color:#F8F9FA;">small and convergent</strong>. Every
+              well-supported design cuts the same place: the hexose-phosphate pool, where all hexoses meet. Xylose
+              enters below that junction, which is what makes selectivity possible at all. The search is proven
+              complete to three genes, so nothing of that size has been missed.
+            </p>
+            <div class="card" style="border-top:2px solid #F5A623;">
+              <p style="font-size:0.75rem; font-weight:600; color:#F5A623; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.875rem;">Status of the chassis design</p>
+              <p style="font-size:0.875rem; color:#8B95A5; line-height:1.7; margin:0;">
+                The lead design and its predicted selectivity are held back pending peer review — a manuscript is
+                under submission. What we will say now is that it is a small deletion set at the hexose-phosphate
+                junction, that every strain it requires already exists in the community collection, and that no
+                growth number here has been confirmed at the bench. Metabolic orthogonality is a model prediction
+                until a strain is built and measured, and it is sequenced after the two biophysical gates below.
               </p>
-            </div>
-
-            <!-- Exemplary pair metric card -->
-            <div class="card" style="border-top:2px solid #00D4AA;">
-              <p style="font-size:0.75rem; font-weight:600; color:#00D4AA; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.875rem;">Exemplary Chip-Eligible Pair</p>
-              <p style="font-size:0.875rem; color:#8B95A5; line-height:1.6; margin:0 0 1rem;">A central-glycolysis enzyme knockout paired with a respiratory-chain subunit knockout — strong reagent blocking with enough residual xylose growth to colonize.</p>
-              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem;">
-                {[
-                  { val: '0.185', label: 'CPS', c: '#F8F9FA' },
-                  { val: '0.868', label: 'RBS', c: '#00D4AA' },
-                  { val: '~18.5%', label: 'Residual xylose vs WT', c: '#F5A623' },
-                ].map(m => (
-                  <div style="text-align:center; padding:0.75rem 0.25rem; background:#0B0F19; border:1px solid #1F2937; border-radius:6px;">
-                    <p style={`font-size:1.25rem; font-weight:700; color:${m.c}; margin:0; font-family:var(--font-display);`}>{m.val}</p>
-                    <p style="font-size:0.6875rem; color:#8B95A5; margin:0.25rem 0 0; line-height:1.3;">{m.label}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
 
           <div>
-            <!-- COS Pareto-frontier plot -->
             <div class="card" style="padding:1.25rem; margin-bottom:1.25rem;">
-              <p style="font-size:0.75rem; font-weight:600; color:#00D4AA; letter-spacing:0.1em; text-transform:uppercase; margin:0 0 1rem;">COS Tradeoff — CPS vs RBS</p>
-              <canvas id="cos-pareto" role="img" aria-label="Scatter plot of knockout pairs by chow preservation score versus reagent block score, showing the tradeoff frontier. 16 strains clear the chip-integration threshold." style="width:100%; height:300px; display:block; border-radius:6px;"></canvas>
-              <p style="font-size:0.75rem; color:#8B95A5; margin:0.75rem 0 0; text-align:center; line-height:1.5;">
-                X: Chow Preservation (CPS) · Y: Reagent Blocking (RBS) · <span style="color:#00D4AA;">●</span> 16 chip-eligible (RBS ≥ 0.868)
+              <p style="font-size:0.75rem; font-weight:600; color:#00D4AA; letter-spacing:0.1em; text-transform:uppercase; margin:0 0 1rem;">Why the design space converges</p>
+              <p style="font-size:0.875rem; color:#8B95A5; line-height:1.7; margin:0 0 0.75rem;">
+                Glucose, fructose, galactose, sucrose, maltose and lactose all funnel into the same two
+                metabolites — glucose-6-phosphate and fructose-6-phosphate. Cutting the exits from that pool
+                blocks every one of them at once.
+              </p>
+              <p style="font-size:0.875rem; color:#8B95A5; line-height:1.7; margin:0;">
+                Xylose is the exception: it enters <em>below</em> the junction, so a block placed there leaves
+                the xylose route intact. That asymmetry is the whole basis of the chassis, and it is a property
+                of the network, not of any particular gene.
               </p>
             </div>
 
             <div style="background:rgba(245,166,35,0.06); border:1px solid rgba(245,166,35,0.2); border-radius:8px; padding:1rem;">
               <p style="font-size:0.8125rem; color:#F8F9FA; margin:0; line-height:1.6;">
-                <strong>Honest constraint:</strong> no pair reaches the upper-right corner — none achieves both CPS &gt; 0.5 and RBS &gt; 0.8 at once. This is an inherent biological tradeoff: deeper reagent blocking costs chow fitness. The 16 chip-eligible strains are the best available balance.
+                <strong>What this is not:</strong> a measured phenotype. These are flux-balance predictions on a
+                genome-scale model. Models of this kind understate transporter redundancy, so measured
+                selectivity may fall short of prediction — which is why the chassis is characterized at the bench
+                before any chip is loaded, not assumed from the model.
               </p>
             </div>
           </div>
@@ -207,7 +207,7 @@ const chassis = [
         <!-- Six-gene chassis explorer -->
         <div style="padding-bottom:3rem;">
           <h3 style="font-size:1.125rem; font-weight:600; color:#F8F9FA; margin:0 0 0.5rem;">The Six-Gene Chassis</h3>
-          <p style="color:#8B95A5; font-size:0.9375rem; line-height:1.7; margin:0 0 1.5rem; max-width:680px;">A chip-eligible pair is only the metabolic core. The full chassis layers in four more knockouts for kinetics, morphology, and optogenetic isolation — six engineered edits that together make a clean, light-controllable fluidic network.</p>
+          <p style="color:#8B95A5; font-size:0.9375rem; line-height:1.7; margin:0 0 1.5rem; max-width:680px;">The metabolic block is only the core. The full chassis layers in four more knockouts for kinetics, morphology and optogenetic isolation — six engineered edits that together make a clean, light-controllable fluidic network.</p>
           <div class="grid-3 reveal-stagger">
             {chassis.map(g => (
               <div class="card" style={`border-left:3px solid ${g.color};`}>
@@ -219,87 +219,6 @@ const chassis = [
                 <p style="font-size:0.8125rem; color:#8B95A5; line-height:1.6; margin:0;">{g.why}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab: Cross-Species Validation -->
-      <div id="panel-crossspecies" class="tab-panel" role="tabpanel">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; padding-bottom:3rem; align-items:start;">
-          <div>
-            <h2 class="headline-sm">Validated in a Second Species</h2>
-            <p style="color:#8B95A5; line-height:1.7; font-size:0.9375rem; margin-bottom:1.5rem;">
-              Metabolic orthogonality is a <strong style="color:#F8F9FA;">platform strategy, not a one-organism trick</strong>. The same approach was re-run <em>in silico</em> on <em>Aspergillus nidulans</em> using the published <strong style="color:#F8F9FA;">iMA871</strong> model (871 genes) — a fungus separated from <em>N. crassa</em> by roughly <strong style="color:#00D4AA;">170 million years</strong> of evolution.
-            </p>
-            <p style="color:#8B95A5; line-height:1.7; font-size:0.9375rem; margin-bottom:1.5rem;">
-              Orthologous knockouts (a sugar transporter + a central-carbon aldolase, identified by reciprocal BLASTP) reproduce the xylose-selective phenotype — and actually block reagents <em>more</em> strongly than the <em>N. crassa</em> equivalent.
-            </p>
-
-            <div style="overflow-x:auto; border-radius:8px; border:1px solid #1F2937; margin-bottom:1.25rem;">
-              <table class="data-table" style="min-width:380px;">
-                <thead>
-                  <tr><th><em>A. nidulans</em> double KO</th><th style="color:#00D4AA;">Result</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Growth on xylose</td><td class="highlight">0.198 h⁻¹ (27% WT)</td></tr>
-                  <tr><td>Growth on glucose</td><td class="highlight">0.031 h⁻¹ (4.2% WT)</td></tr>
-                  <tr><td>Reagent blocking</td><td class="highlight">95.8%</td></tr>
-                  <tr><td>CPS</td><td>0.270</td></tr>
-                  <tr><td>RBS</td><td style="color:#00D4AA;">0.958</td></tr>
-                  <tr><td>COS</td><td class="highlight">0.508</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div style="background:rgba(0,212,170,0.06); border:1px solid rgba(0,212,170,0.2); border-radius:8px; padding:1rem;">
-              <p style="font-size:0.875rem; color:#F8F9FA; margin:0; line-height:1.6;">
-                <strong>Why it matters:</strong> <em>A. nidulans</em> clears the chip-integration threshold (RBS 0.958) where <em>N. crassa</em> falls short — direct evidence the strategy generalizes and the addressable organism set is broad.
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <!-- Cross-species comparison viz -->
-            <div class="card" style="padding:1.25rem; margin-bottom:1.25rem;">
-              <p style="font-size:0.75rem; font-weight:600; color:#00D4AA; letter-spacing:0.1em; text-transform:uppercase; margin:0 0 1.25rem;">Composite Orthogonality Score</p>
-              <div style="display:flex; flex-direction:column; gap:1.25rem;">
-                {[
-                  { sp: 'A. nidulans', model: 'iMA871', cos: 0.508, rbs: 0.958, pct: 100, lead: true },
-                  { sp: 'N. crassa', model: 'iJDZ836', cos: 0.499, rbs: 0.750, pct: 98 },
-                ].map(s => (
-                  <div>
-                    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.4rem;">
-                      <span style={`font-size:0.9375rem; font-weight:600; font-style:italic; color:${s.lead ? '#00D4AA' : '#F8F9FA'};`}>{s.sp}</span>
-                      <span style="font-size:0.6875rem; color:#8B95A5; font-family:var(--font-mono);">{s.model}</span>
-                    </div>
-                    <div class="progress-track" style="height:26px; border-radius:6px;">
-                      <div class="progress-fill sci-bar" data-pct={s.pct} style={`background:${s.lead ? 'linear-gradient(90deg,#00D4AA,#2B7FFF)' : 'var(--border-strong)'}; border-radius:6px; display:flex; align-items:center; justify-content:flex-end; padding-right:0.625rem;`}>
-                        <span style={`font-size:0.8125rem; font-weight:700; color:${s.lead ? '#0B0F19' : '#F8F9FA'}; font-family:var(--font-display);`}>COS {s.cos}</span>
-                      </div>
-                    </div>
-                    <p style="font-size:0.75rem; color:#8B95A5; margin:0.3rem 0 0;">Reagent Block Score: <span style={`color:${s.lead ? '#00D4AA' : '#8B95A5'}; font-weight:600;`}>{s.rbs}</span></p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="card">
-              <p style="font-size:0.75rem; font-weight:600; color:#8B95A5; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.75rem;">Evolutionary Distance</p>
-              <div style="display:flex; align-items:center; gap:1rem;">
-                <div style="text-align:center; flex:1;">
-                  <p style="font-size:0.875rem; font-style:italic; color:#F8F9FA; margin:0;">N. crassa</p>
-                </div>
-                <div style="flex:2; text-align:center;">
-                  <div style="height:2px; background:linear-gradient(90deg,#00D4AA,#F5A623); position:relative; margin:0.75rem 0;">
-                    <span style="position:absolute; top:-1.4rem; left:50%; transform:translateX(-50%); font-size:0.875rem; font-weight:700; color:#F5A623; font-family:var(--font-display); white-space:nowrap;">~170M yrs</span>
-                  </div>
-                </div>
-                <div style="text-align:center; flex:1;">
-                  <p style="font-size:0.875rem; font-style:italic; color:#F8F9FA; margin:0;">A. nidulans</p>
-                </div>
-              </div>
-              <p style="font-size:0.8125rem; color:#8B95A5; margin:1rem 0 0; line-height:1.6; text-align:center;">Two genera, ~170M years apart — the same orthogonality phenotype is reachable in both.</p>
-            </div>
           </div>
         </div>
       </div>
@@ -523,105 +442,4 @@ const obs = new IntersectionObserver(entries => {
 const firstPanel = document.getElementById('panel-metabolic');
 if (firstPanel) obs.observe(firstPanel);
 
-// COS Pareto-frontier plot
-function drawPareto() {
-  const canvas = document.getElementById('cos-pareto') as HTMLCanvasElement | null;
-  if (!canvas || !canvas.offsetWidth) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  const W = canvas.offsetWidth, H = canvas.offsetHeight;
-  canvas.width = W; canvas.height = H;
-  ctx.fillStyle = pal().inset;
-  ctx.fillRect(0, 0, W, H);
-
-  const pad = { t: 16, r: 16, b: 34, l: 40 };
-  const mW = W - pad.l - pad.r;
-  const mH = H - pad.t - pad.b;
-  const X = (v: number) => pad.l + v * mW;            // CPS 0..1
-  const Y = (v: number) => pad.t + mH - v * mH;        // RBS 0..1
-
-  // Shade the unreachable upper-right quadrant (CPS>0.5 && RBS>0.8)
-  ctx.fillStyle = `rgba(${pal().amberRgb},0.06)`;
-  ctx.fillRect(X(0.5), pad.t, X(1) - X(0.5), Y(0.8) - pad.t);
-  ctx.strokeStyle = `rgba(${pal().amberRgb},0.35)`;
-  ctx.setLineDash([4, 3]);
-  ctx.strokeRect(X(0.5), pad.t, X(1) - X(0.5), Y(0.8) - pad.t);
-  ctx.setLineDash([]);
-  ctx.fillStyle = pal().light ? pal().amberText : `rgba(${pal().amberRgb},0.8)`;
-  ctx.font = '9px Inter, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('unreachable', X(0.75), pad.t + 14);
-
-  // RBS >= 0.868 threshold line
-  ctx.strokeStyle = `rgba(${pal().cyanRgb},0.45)`;
-  ctx.setLineDash([5, 4]);
-  ctx.beginPath();
-  ctx.moveTo(pad.l, Y(0.868));
-  ctx.lineTo(pad.l + mW, Y(0.868));
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = pal().cyanText;
-  ctx.textAlign = 'left';
-  ctx.fillText('RBS ≥ 0.868 → chip-eligible', pad.l + 4, Y(0.868) - 5);
-
-  // Axes
-  ctx.strokeStyle = pal().border; ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + mH);
-  ctx.lineTo(pad.l + mW, pad.t + mH);
-  ctx.stroke();
-
-  // Axis labels
-  ctx.fillStyle = pal().label; ctx.font = '9px Inter, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('Chow Preservation (CPS) →', pad.l + mW / 2, H - 6);
-  ctx.save(); ctx.translate(12, pad.t + mH / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillText('Reagent Blocking (RBS) →', 0, 0);
-  ctx.restore();
-
-  // Candidate cloud along an inverse tradeoff frontier (deterministic)
-  const rng = (s: number) => { const x = Math.sin(s) * 10000; return x - Math.floor(x); };
-  for (let i = 0; i < 900; i++) {
-    const cps = 0.04 + rng(i * 3.7) * 0.92;
-    // frontier: higher CPS -> lower max RBS; scatter below it
-    const frontier = 1.0 - cps * 0.78;
-    const rbs = Math.max(0.05, frontier - rng(i * 2.3) * 0.55);
-    ctx.beginPath();
-    ctx.arc(X(cps), Y(rbs), 1.4, 0, Math.PI * 2);
-    ctx.fillStyle = pal().faint;
-    ctx.fill();
-  }
-
-  // The 16 chip-eligible strains: RBS >= 0.868, low CPS (per patent tradeoff)
-  for (let i = 0; i < 16; i++) {
-    const cps = 0.12 + rng(i * 7.13) * 0.12;        // ~0.12–0.24
-    const rbs = 0.868 + rng(i * 4.9) * 0.085;        // 0.868–0.953
-    ctx.beginPath();
-    ctx.arc(X(cps), Y(rbs), 4, 0, Math.PI * 2);
-    ctx.fillStyle = pal().cyan;
-    ctx.fill();
-    ctx.strokeStyle = `rgba(${pal().cyanRgb},0.35)`;
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    ctx.lineWidth = 1;
-  }
-
-  // Exemplary pair marker (CPS 0.185, RBS 0.868)
-  ctx.beginPath();
-  ctx.arc(X(0.185), Y(0.868), 5.5, 0, Math.PI * 2);
-  ctx.fillStyle = pal().amber;
-  ctx.fill();
-  ctx.fillStyle = pal().amberText;
-  ctx.font = 'bold 9px Inter, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('exemplary pair', X(0.185) + 9, Y(0.868) + 3);
-}
-
-const pObs = new IntersectionObserver(e => { if (e[0].isIntersecting) drawPareto(); }, { threshold: 0.1 });
-const pCanvas = document.getElementById('cos-pareto');
-if (pCanvas) pObs.observe(pCanvas);
-window.addEventListener('resize', drawPareto);
-window.addEventListener('themechange', drawPareto);
 </script>

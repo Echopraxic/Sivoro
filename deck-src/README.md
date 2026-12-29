@@ -35,6 +35,11 @@ Add a fourth argument (a folder) to also write per-slide PNGs for review. The re
 ## Figures that must stay in step with the site
 
 The deck repeats figures the site also states. If one changes, change both:
-10,440 KO pairs from a 145-gene pool · ~87% reagent uptake blocked · ~18–19% WT xylose growth · per-domain pLDDT 91/88 with ipTM 0.18 · US provisional 64/087,071 filed June 10, 2026 · seed $1.5M at $6M pre, Q1 2027 · Series A $5M, Q4 2027.
+
+**Do not reintroduce** the superseded screen figures (10,440 pairs, 145-gene pool, 16 chip-eligible strains,
+COS/CPS/RBS, RBS ≥ 0.868, ~87% reagent uptake blocked, ~18–19% WT xylose growth) or any *Aspergillus*
+cross-species claim. See the correction block in `../../sivoro-site-rewrite.md`. The lead chassis design and
+its growth figures stay out of public copy until the manuscript clears peer review.
+241,860 gene pairs screened exhaustively · 43,729 distinct blocked-reaction sets · design space complete to three genes · per-domain pLDDT 91/88 with ipTM 0.18 · US provisional 64/087,071 filed June 10, 2026 · seed $1.5M at $6M pre, Q1 2027 · Series A $5M, Q4 2027.
 
 Gates G1/G2 precede all chassis and chip work. Margins and market sizing are modeled, pre-validation, and are labelled as such.
